@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mvp-phase4",
+      "runtimeExecutable": "..\\Discovery Engine\\phase0\\.venv\\Scripts\\python.exe",
+      "runtimeArgs": ["phase4/app.py"],
+      "port": 8700
+    }
+  ]
+}

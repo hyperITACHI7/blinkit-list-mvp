@@ -1,0 +1,129 @@
+input_text,input_class,gold_kind,gold_leaf_id,accept_also,note
+milk,clean,in_taxonomy,55,56,"generic 'milk' — toned or full cream both acceptable"
+bread,clean,in_taxonomy,64,,
+water,clean,in_taxonomy,94,,
+chips,clean,in_taxonomy,75,,
+eggs,clean,in_taxonomy,63,,
+rice,clean,in_taxonomy,6,7,"basmati or sona masoori both acceptable"
+biscuits,clean,in_taxonomy,78,79|80,"marie / cream / digestive all acceptable"
+potatoes,clean,in_taxonomy,42,,"plural of leaf name"
+peanut butter,clean,in_taxonomy,68,,
+face wash,clean,in_taxonomy,138,,
+headphones,clean,in_taxonomy,163,,"colloquial for earphones"
+earphone,clean,in_taxonomy,163,,"singular of leaf name"
+power bank,clean,in_taxonomy,162,,
+charger,clean,in_taxonomy,160,,"head noun of 'Phone charger'"
+wired earphone,clean,in_taxonomy,163,,
+data cable,clean,in_taxonomy,161,,"synonym of USB cable"
+charger with cable,clean,in_taxonomy,160,161,
+c-c cable,noisy,in_taxonomy,161,,"USB-C to C, abbreviated"
+wrong laptop charger,noisy,in_taxonomy,160,,"complaint modifier prefixed to the product"
+broken eggs,noisy,in_taxonomy,63,,"condition adjective prefixed"
+packets of milk,noisy,in_taxonomy,55,56,"unit phrase wrapping the product"
+expired rice,noisy,in_taxonomy,6,7,
+mozerela chese ea,noisy,in_taxonomy,61,,"double misspelling + trailing fragment: mozzarella cheese"
+gms rusk instead of,noisy,in_taxonomy,65,,"weight prefix + trailing fragment"
+ghee worth something,noisy,in_taxonomy,19,,"trailing fragment"
+face wash again,noisy,in_taxonomy,138,,"trailing adverb"
+me a fake oil,noisy,in_taxonomy,17,18|20,"bare 'oil' — sunflower, mustard or groundnut all acceptable"
+gold rice ban oil,noisy,in_taxonomy,6,7|17|18|20,"garbled run-on; both 'rice' and 'oil' are recoverable heads"
+mother dairy paneer,branded,in_taxonomy,58,,"brand + category"
+fortune sunflower oil,branded,in_taxonomy,17,,"brand + category"
+mini mogra rice,branded,in_taxonomy,6,7,"brand/variety + category"
+parle milano cookies pkts,branded,in_taxonomy,79,78|80,"brand + 'cookies' — cream biscuits closest"
+boat ear bud,branded,in_taxonomy,163,,"brand + earbuds"
+ice cream,clean,out_of_taxonomy,,,"7 corpus mentions and NO leaf — the most common real gap"
+icecream,noisy,out_of_taxonomy,,,
+ice-cream,noisy,out_of_taxonomy,,,
+ice creams,noisy,out_of_taxonomy,,,
+icecreams,noisy,out_of_taxonomy,,,
+cake,clean,out_of_taxonomy,,,"no bakery leaf"
+chicken,clean,out_of_taxonomy,,,"no meat leaf"
+french fries,clean,out_of_taxonomy,,,"frozen peas/paratha exist, fries do not"
+perfume,clean,out_of_taxonomy,,,"deodorant spray is a different product"
+trimmer,clean,out_of_taxonomy,,,
+combs,clean,out_of_taxonomy,,,
+exhaust fan,clean,out_of_taxonomy,,,
+laptop stand,clean,out_of_taxonomy,,,
+laptop bag,clean,out_of_taxonomy,,,
+watch,clean,out_of_taxonomy,,,
+note book,clean,out_of_taxonomy,,,
+book,clean,out_of_taxonomy,,,
+bluetooth,clean,out_of_taxonomy,,,"metonym for a bluetooth device"
+cocoa powder,clean,out_of_taxonomy,,,
+protein shakes,clean,out_of_taxonomy,,,
+lipliner,noisy,out_of_taxonomy,,,"lipstick is a different leaf"
+coffee maker,clean,out_of_taxonomy,,,"instant coffee is the consumable, not the appliance"
+guitar kit,clean,out_of_taxonomy,,,
+raincoat set,clean,out_of_taxonomy,,,
+kurta pajama twice,noisy,out_of_taxonomy,,,"apparel; trailing adverb"
+remote car,clean,out_of_taxonomy,,,"toy"
+exam writing pad,clean,out_of_taxonomy,,,
+ruff pad,noisy,out_of_taxonomy,,,"rough pad — stationery"
+set of sketch colors,clean,out_of_taxonomy,,,
+unique car accessories,clean,out_of_taxonomy,,,
+unique gadgets,clean,out_of_taxonomy,,,
+electronic devices,clean,out_of_taxonomy,,,
+electronics,clean,out_of_taxonomy,,,
+wireless bluetooth device,clean,out_of_taxonomy,,,
+lighter from the app,noisy,out_of_taxonomy,,,"matchbox is a different product"
+me the fake cigrettes,noisy,out_of_taxonomy,,,"misspelt cigarettes — deliberately absent from the taxonomy"
+symphony air cooler,branded,out_of_taxonomy,,,
+portronics wireless keyboard,branded,out_of_taxonomy,,,
+portronics power plate,branded,out_of_taxonomy,,,
+boldfit medium-size gloves,branded,out_of_taxonomy,,,
+worth mocobara strolley,branded,out_of_taxonomy,,,"misspelt trolley/luggage"
+plant with ibiza pot,branded,out_of_taxonomy,,,
+every playstation,branded,out_of_taxonomy,,,
+free redbull,branded,out_of_taxonomy,,,"'Energy drink powder' is a powder; Red Bull is a canned drink"
+amul kheer,branded,out_of_taxonomy,,,
+bblunt hair colour,branded,out_of_taxonomy,,,"no hair colour leaf"
+cheery,noisy,out_of_taxonomy,,,"cherry — no leaf"
+green lettuce items,noisy,out_of_taxonomy,,,"no lettuce leaf; spinach is different"
+groceries,generic,out_of_taxonomy,,,"category word, not a purchasable leaf"
+grocery,generic,out_of_taxonomy,,,
+vegetables,generic,out_of_taxonomy,,,"L1-level, not a leaf"
+fruits,generic,out_of_taxonomy,,,"L1-level, not a leaf"
+fresh fruit,generic,out_of_taxonomy,,,
+snacks,generic,out_of_taxonomy,,,"L1-level, not a leaf"
+food,generic,out_of_taxonomy,,,
+food items,generic,out_of_taxonomy,,,
+food products,generic,out_of_taxonomy,,,
+daily essentials,generic,out_of_taxonomy,,,
+fresh groceries,generic,out_of_taxonomy,,,
+online groceries,generic,out_of_taxonomy,,,
+on time,noise,not_a_product,,,"most frequent capture in the whole corpus (27)"
+within,noise,not_a_product,,,
+above,noise,not_a_product,,,
+wrong product,noise,not_a_product,,,
+only,noise,not_a_product,,,
+to me,noise,not_a_product,,,
+very quickly,noise,not_a_product,,,
+quickly,noise,not_a_product,,,
+under,noise,not_a_product,,,
+in time,noise,not_a_product,,,
+parcel,noise,not_a_product,,,"names the shipment, not a category"
+by mistake,noise,not_a_product,,,
+not delivered,noise,not_a_product,,,
+was cancelled,noise,not_a_product,,,
+placed,noise,not_a_product,,,
+yet,noise,not_a_product,,,
+first time,noise,not_a_product,,,
+expired products,noise,not_a_product,,,
+wrong items,noise,not_a_product,,,
+at the doorstep,noise,not_a_product,,,
+payment,noise,not_a_product,,,
+experience,noise,not_a_product,,,
+rotten,noise,not_a_product,,,
+g pouch,noise,not_a_product,,,
+moe puppy,noise,not_a_product,,,
+dubstep squad m,noise,not_a_product,,,
+godrej no,noise,not_a_product,,,"brand name truncated mid-sentence"
+kaise kare,hinglish,not_a_product,,,"'how to do' — grammar, not a product"
+kar sakte hain,hinglish,not_a_product,,,"'can do'"
+cancel hua,hinglish,not_a_product,,,"'was cancelled'"
+nhi ho raha hai,hinglish,not_a_product,,,"'is not happening'"
+krte h refundbhi krte,hinglish,not_a_product,,,"run-on SMS Hindi"
+kiye keval,hinglish,not_a_product,,,
+diya hai to inko,hinglish,not_a_product,,,
+kiya tab,hinglish,not_a_product,,,

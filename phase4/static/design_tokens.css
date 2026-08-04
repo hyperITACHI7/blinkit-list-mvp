@@ -1,0 +1,122 @@
+/* ==========================================================================
+   DESIGN TOKENS — MVP Phase 4 (§8.3)
+   ==========================================================================
+
+   PROVENANCE, STATED HONESTLY
+   ---------------------------
+   §8.3 requires tokens be OBSERVED and RECORDED, not guessed, "since brand
+   colour is the single most recognisable element and getting it approximately
+   right looks worse than not trying."
+
+   What was actually available:
+
+   - COLOUR — carried over from this project's own Claude Design work
+     (design project 3cfac3a3, file "Grocery List Widget.dc.html"), which
+     recorded its own source as: "Palette pulled from Blinkit's public brand
+     marks (Bright Sun yellow / Vida Loca green) — treat as approximate, swap
+     for the real token set if you have one."
+
+     So: second-hand and self-described as APPROXIMATE. It is not a
+     colour-picked sample from the live app, and this file does not pretend
+     otherwise. Swap these three values and everything downstream re-themes,
+     because nothing below hardcodes a colour.
+
+   - EVERYTHING ELSE — spacing, radii, type scale, elevation, motion — is a
+     coherent system authored here, not observed. Quick-commerce convention
+     (dense grids, chunky rounded components, a permanent delivery-time
+     promise) informed the shapes; the numbers are this project's own.
+
+   TO REPLACE WITH REAL VALUES: edit --brand-yellow / --brand-green /
+   --brand-green-dark below. Nothing else needs to change.
+   ========================================================================== */
+
+:root {
+  /* ---- brand (approximate — see provenance note above) ---- */
+  --brand-yellow:      #F8CB45;
+  --brand-yellow-deep: #E8B923;
+  --brand-green:       #54B226;
+  --brand-green-dark:  #2E7D0F;
+
+  /* ---- ink ---- */
+  --ink:        #1F1F1F;
+  --ink-soft:   #6B6B63;
+  --ink-faint:  #9A9484;
+
+  /* ---- surface ---- */
+  --white:      #FFFFFF;
+  --paper:      #FBF7EC;   /* the widget's "note" surface */
+  --canvas:     #EFEEE8;   /* app background */
+  --line:       #E4DDC8;
+  --line-soft:  #EEE9DC;
+
+  /* ---- storefront surfaces ----
+     The chat surfaces sit on a warm paper canvas; the shopping surfaces —
+     browse, cart, checkout — use a cooler grey, which is the quick-commerce
+     convention and makes product photography read cleanly. Same provenance
+     caveat as the brand colours: shapes observed, numbers authored here. */
+  --shop-bg:      #F4F6FB;
+  --shop-card:    #FFFFFF;
+  --shop-line:    #E8EAF0;
+  --shop-line-2:  #F0F2F7;
+  --shop-ink:     #17181A;
+  --shop-muted:   #7A7E8A;
+  --shop-link:    #1A73E8;   /* the "% OFF on MRP" blue */
+  --veg:          #1BA672;   /* the veg/non-veg dot */
+  --shop-head-fade: #FCE9A8; /* header gradient tail */
+  --shop-tint:      #E9F3EF; /* category / frequently-bought tiles */
+  --shop-green-tint:#E6F4E2; /* active rail item, delivery badge */
+  --shop-add-bg:    #F1FAEE; /* the outlined ADD button's fill */
+  --shop-info-bg:   #E8F0FE; /* "Saved ₹20" pill */
+  --shop-info-bg-2: #EAF2FE; /* total-savings strip */
+  --shop-alert:     #D9711E; /* "no small cart charge above ₹99" */
+  --star:           #F5A623;
+
+  /* ---- semantic: the suggestion ----
+     Warm enough to notice once, plain enough not to read as an ad. */
+  --suggest-bg:     #FFF4D6;
+  --suggest-border: #E8B923;
+  --suggest-ink:    #8A6D0F;
+
+  /* ---- semantic: "kept, but not recognised" ----
+     Used when the resolver honestly failed and the line was stored as raw
+     text. Deliberately NOT the error red: nothing went wrong, the item is
+     safely on the list, the product simply does not know what it is. */
+  --warn-ink:       #8A5A00;
+
+  /* ---- semantic: provenance badges (§5, 4.1) ----
+     Two independent axes. A REAL product with a SYNTHETIC price must not
+     render one badge that implies both are real. */
+  --real:         #2E7D0F;
+  --real-bg:      #E7F3E1;
+  --illustrative: #8A6D0F;
+
+  /* ---- spacing — 4px base ---- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+
+  /* ---- radius ---- */
+  --r-xs: 6px;  --r-sm: 10px; --r-md: 14px;
+  --r-lg: 20px; --r-xl: 26px; --r-full: 100px;
+
+  /* ---- elevation — one family, four steps ---- */
+  --e-1: 0 1px 3px rgba(31,31,31,.06);
+  --e-2: 0 4px 16px rgba(31,31,31,.07);
+  --e-3: 0 10px 28px rgba(31,31,31,.14);
+  --e-4: 0 20px 48px rgba(31,31,31,.18);
+
+  /* ---- type ---- */
+  --t-xs: 11px;   --t-sm: 12.5px; --t-md: 14px;
+  --t-lg: 16px;   --t-xl: 20px;   --t-2xl: 26px;
+
+  /* ---- motion — 140/220/320, nothing outside this range ---- */
+  --dur-fast: 140ms; --dur-base: 220ms; --dur-slow: 320ms;
+  --ease-out:    cubic-bezier(.22,.61,.36,1);
+  --ease-spring: cubic-bezier(.34,1.4,.64,1);
+
+  /* ---- touch — Fitts's Law floor ---- */
+  --tap: 44px;
+
+  /* ---- device frame ---- */
+  --phone-w: 390px;
+  --phone-h: 780px;
+}

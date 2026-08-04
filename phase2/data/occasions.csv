@@ -1,0 +1,43 @@
+phrase,canonical_name,kind,aliases,sensitive
+gift for a marvel fan,Gift for a Marvel fan,situation,marvel fan gift|gift for marvel lover|marvel fan present|spiderman fan gift|gift a marvel fan,false
+gift for an anime fan,Gift for an anime fan,situation,anime fan gift|gift for anime lover|anime fan present|gift an anime fan,false
+pc setup,PC setup,situation,computer setup|desk setup|workstation essentials|home office setup,false
+school stationery,School stationery,situation,stationery for school|back to school|school supplies|first day at school,false
+office supplies,Office supplies,situation,stationery for office|office stationery,false
+office wear essentials,Office wear essentials,situation,work accessories|smart casual essentials,false
+rajma,Rajma,dish,rajma chawal|kidney bean curry|rajma masala,false
+chole,Chole,dish,chana masala|chole bhature|chickpea curry,false
+shahi paneer,Shahi paneer,dish,paneer curry|paneer butter masala|shahi panir,false
+palak paneer,Palak paneer,dish,spinach paneer|palak panir,false
+dal tadka,Dal tadka,dish,dal fry|tadka dal|yellow dal,false
+dal makhani,Dal makhani,dish,black dal|maa ki dal,false
+aloo gobhi,Aloo gobhi,dish,potato cauliflower|aloo gobi,false
+jeera rice,Jeera rice,dish,cumin rice|jeera chawal,false
+veg pulao,Veg pulao,dish,pulao|vegetable rice|pilaf,false
+poha,Poha,dish,kanda poha|flattened rice breakfast,false
+upma,Upma,dish,rava upma|sooji upma,false
+paratha,Paratha,dish,aloo paratha|stuffed paratha,false
+kadhi,Kadhi,dish,kadhi chawal|besan kadhi,false
+raita,Raita,dish,boondi raita|curd side,false
+masala chai,Masala chai,dish,chai|tea|masala tea,false
+maggi,Maggi noodles,dish,instant noodles|2 minute noodles|maggi noodles,false
+pasta,Pasta,dish,white sauce pasta|red sauce pasta,false
+sandwich,Sandwich,dish,veg sandwich|grilled sandwich,false
+birthday party,Birthday party,event,bday party|birthday|kids birthday|birthday celebration,false
+house party,House party,event,party|get together|friends over,false
+diwali,Diwali,event,deepavali|diwali prep|festival of lights,false
+holi,Holi,event,holi party|festival of colours,false
+guests coming,Guests coming,event,mehmaan|visitors|company over,false
+weekly groceries,Weekly groceries,event,weekly shop|monthly groceries|kirana list,false
+movie night,Movie night,event,film night|netflix night,false
+road trip,Road trip,event,long drive|car journey|travel snacks,false
+picnic,Picnic,event,outing|day out,false
+monsoon evening,Monsoon evening,situation,rainy day|barish|monsoon snacks,false
+exam night,Exam night,situation,study night|late night study,false
+midnight cravings,Midnight cravings,situation,late night snack|midnight snack,false
+new flat setup,New flat setup,situation,shifting|moving in|new house,false
+someone unwell,Someone unwell,situation,feeling sick|fever at home|not well,true
+khichdi,Khichdi,dish,khichari|moong dal khichdi,false
+biryani,Biryani,dish,veg biryani,false
+idli,Idli,dish,idli sambar,false
+dosa,Dosa,dish,masala dosa,false

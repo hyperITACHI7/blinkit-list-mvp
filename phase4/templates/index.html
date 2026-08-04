@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EFEEE8">
+<meta name="mobile-web-app-capable" content="yes">
+<title>List prototype — concept, not affiliated with Blinkit</title>
+<link rel="stylesheet" href="/static/design_tokens.css">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ================= left rail: controls ================= -->
+  <aside class="rail">
+    <h1 class="rail-title">List prototype</h1>
+    <p class="rail-sub">
+      A web prototype of a mobile experience. The phone is rendered in your
+      browser — it is not a native app, and this page does not pretend
+      otherwise.
+    </p>
+
+    <section class="rail-block">
+      <h2>Persona</h2>
+      <p class="rail-note">Synthetic. There is no live purchase data.</p>
+      <div id="personas" class="persona-list"></div>
+    </section>
+
+    <section class="rail-block">
+      <h2>Seed</h2>
+      <p class="rail-note">
+        Same seed, same output — every time. Nothing here is cherry-picked.
+      </p>
+      <div class="seed-row">
+        <input id="seed" type="number" value="42" class="seed-input">
+        <button id="reseed" class="btn btn-ghost">Reseed</button>
+      </div>
+    </section>
+
+    <section class="rail-block">
+      <h2>Catalogue</h2>
+      <div id="stats" class="stats"></div>
+      <p class="rail-note">
+        Prices are illustrative for <em>every</em> product, including the real
+        ones — Open Food Facts is a food-facts database, not a retail
+        catalogue.
+      </p>
+    </section>
+
+    <section class="rail-block">
+      <h2>What it could not serve</h2>
+      <p class="rail-note">
+        Logged, because it is the only place the product learns what its
+        vocabulary is missing.
+      </p>
+      <div id="unserved" class="unserved-list"></div>
+    </section>
+  </aside>
+
+  <!-- ================= the phone ================= -->
+  <main class="phone-wrap">
+
+    <div class="phone" id="phone">
+      <div class="phone-notch"></div>
+
+      <!-- ---------- STATE A: home screen ----------
+           §8.2 — the home screen is not set dressing, it is the argument.
+           You cannot show interception-before-app-choice without showing
+           the moment of app choice. -->
+      <section class="screen screen-home is-active" id="screen-home">
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="status-icons">▮▮▮ ⌁</span>
+        </div>
+
+        <div class="home-body">
+          <div class="icon-grid">
+            <!-- Filler icons stay generic: reproducing OTHER companies'
+                 marks is a trademark exposure with no argumentative gain
+                 (§8.2). The one real name here is Blinkit, which is the app
+                 this prototype is FOR — launching it from an icon called
+                 "Store" would test nothing about where the product sits on a
+                 real phone. The whole frame carries "not affiliated with
+                 Blinkit" and every price, rating and product is badged
+                 synthetic (D6). -->
+            <div class="app-icon"><span class="ico ico-a">M</span>Marketplace</div>
+            <div class="app-icon" id="widget-blinkit"><span class="ico ico-blinkit">B</span>Blinkit</div>
+            <div class="app-icon"><span class="ico ico-c">✉</span>Mail</div>
+            <div class="app-icon"><span class="ico ico-d">◎</span>Camera</div>
+          </div>
+
+          <!-- The widget: a CAPTURE surface first, a display surface second.
+               Two separate affordances, deliberately:
+                 .widget-open  reads the list  -> opens the app (state A -> B)
+                 .widget-add   writes to it    -> stays on the home screen
+               Wrapping the whole card in role="button" (as this did) made the
+               second impossible: any tap on the input opened the app, so
+               capture always cost a context switch — which is the exact thing
+               the widget exists to avoid. -->
+          <div class="widget" id="widget">
+            <!-- The ONLY way into the app. It used to be the whole card, which
+                 meant the list itself could not be touched without leaving the
+                 home screen — so the items were readable but not editable. -->
+            <div class="widget-head">
+              <button class="widget-open" id="widget-open" role="button"
+                      aria-label="Open list in the app">
+                <span class="widget-mark" aria-hidden="true">L</span>
+                <span class="widget-title" id="widget-title">Your list</span>
+                <span class="widget-chev" aria-hidden="true">›</span>
+              </button>
+              <span class="widget-reminder" id="widget-reminder" hidden>⏰</span>
+            </div>
+
+            <!-- Tap a line to edit it in place. Stays on the home screen. -->
+            <div class="widget-lines" id="widget-lines"></div>
+            <div class="widget-foot" id="widget-foot"></div>
+
+            <!-- Stays on the home screen. ONE control, two jobs:
+                   typing  -> "+"          adds the next item, keyboard stays up
+                   idle    -> "Build cart" expands, and opens the APP to show it
+                 The cart is never rendered over the widget — a widget is a
+                 capture surface, and a full cart is a thing you review. -->
+            <!-- The echo sits ABOVE the add row, not below it. Below, its
+                 reserved height was permanent dead space under the input; here
+                 it eats into the notes area instead, which is flex:1 and
+                 absorbs it — so the input row still never moves. -->
+            <div class="widget-echo" id="widget-echo" role="status"></div>
+            <div class="widget-add" id="widget-add">
+              <input id="widget-input" class="widget-input" autocomplete="off"
+                     enterkeyhint="done" placeholder="Add an item…"
+                     aria-label="Add an item without opening the app">
+              <button id="widget-action" class="widget-action is-add"
+                      aria-label="Add to list">
+                <span class="wa-add" aria-hidden="true">+</span>
+                <span class="wa-cart">Build cart</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="icon-grid icon-grid-lower">
+            <div class="app-icon"><span class="ico ico-e">▲</span>Maps</div>
+            <div class="app-icon"><span class="ico ico-f">❖</span>Photos</div>
+            <div class="app-icon"><span class="ico ico-g">♪</span>Music</div>
+            <div class="app-icon"><span class="ico ico-h">◷</span>Clock</div>
+          </div>
+
+          <div class="widget-hint" id="widget-hint">
+            Add and edit right here — tap an item to change it.
+            Tap <em>Your list</em> to open the app.
+          </div>
+        </div>
+
+        <!-- Mock on-screen keyboard. Every key works: this is a prototype of a
+             phone rendered in a desktop browser, so without it "the keyboard
+             pops up" is invisible. Hardware typing works too. -->
+        <div class="keyboard" id="keyboard" aria-hidden="true">
+          <div class="kb-row" data-keys="qwertyuiop"></div>
+          <div class="kb-row kb-row-mid" data-keys="asdfghjkl"></div>
+          <div class="kb-row">
+            <button class="kb-key kb-wide" data-act="shift" tabindex="-1">⇧</button>
+            <span class="kb-letters" data-keys="zxcvbnm"></span>
+            <button class="kb-key kb-wide" data-act="back" tabindex="-1">⌫</button>
+          </div>
+          <div class="kb-row">
+            <button class="kb-key kb-space" data-act="space" tabindex="-1">space</button>
+            <button class="kb-key kb-return" data-act="return" tabindex="-1">add</button>
+          </div>
+        </div>
+
+        <div class="proto-mark">Concept prototype — not affiliated with Blinkit</div>
+        <div class="home-bar"></div>
+      </section>
+
+      <!-- ---------- STATE B: app open ---------- -->
+      <section class="screen screen-app" id="screen-app">
+        <div class="status-bar status-bar-app">
+          <span>9:41</span>
+          <span class="status-icons">▮▮▮ ⌁</span>
+        </div>
+
+        <!-- ---------- headers, one per view ----------
+             Quick-commerce convention: the shop wears a warm header carrying
+             the delivery promise, the transactional screens wear a plain white
+             bar. The wordmark is this project's own — no real mark is
+             reproduced anywhere in the frame (§8.3). -->
+        <header class="shop-head" id="shop-head" hidden>
+          <div class="shop-head-top">
+            <div>
+              <div class="shop-eta-label">Groceries in</div>
+              <div class="shop-eta-row">
+                <strong class="shop-eta" id="shop-eta">10 minutes</strong>
+                <span class="shop-chip" id="shop-dist">1.5 km away</span>
+              </div>
+              <button class="shop-addr" id="shop-addr">
+                Sanjay Royal Colony, Officer's Colony <span aria-hidden="true">▾</span>
+              </button>
+            </div>
+            <span class="shop-avatar" aria-hidden="true">◕</span>
+          </div>
+          <button class="shop-search" id="shop-search">
+            <span class="shop-search-ico" aria-hidden="true">⌕</span>
+            <span class="shop-search-text">Search for atta, dal, milk and more</span>
+          </button>
+        </header>
+
+        <header class="app-head" id="chat-head">
+          <button class="back" id="back" aria-label="Back to home screen">‹</button>
+          <span class="wordmark">LIST<span class="wordmark-dot">·</span>proto</span>
+          <span class="delivery">9 min</span>
+        </header>
+
+        <header class="app-head plain-head" id="cart-head" hidden>
+          <button class="back" id="cart-back" aria-label="Back">‹</button>
+          <span class="wordmark">Checkout</span>
+          <span class="delivery" id="cart-head-count"></span>
+        </header>
+
+        <div class="app-body" id="app-body">
+
+          <!-- ============ VIEW: storefront home ============ -->
+          <section class="view" id="view-store" hidden>
+            <div class="chips-rail" id="store-chips"></div>
+            <h3 class="shop-h3">Frequently bought</h3>
+            <div class="fb-grid" id="store-frequent"></div>
+            <div class="see-all" id="store-see-all">
+              <span>See all categories</span><span aria-hidden="true">›</span>
+            </div>
+            <div class="free-bar" id="free-bar" hidden>
+              <span class="free-ico" aria-hidden="true">🛵</span>
+              <div class="free-main">
+                <div class="free-title">Get FREE delivery</div>
+                <div class="free-sub" id="free-sub"></div>
+                <div class="free-track"><div class="free-fill" id="free-fill"></div></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ VIEW: all categories ============ -->
+          <section class="view" id="view-cats" hidden>
+            <button class="shop-search" id="cat-search" style="margin-top: 12px; margin-bottom: 12px;">
+              <span class="ico" aria-hidden="true">⚲</span>
+              <span class="shop-search-text">Search products</span>
+            </button>
+            <h3 class="shop-h3">All categories</h3>
+            <div class="cat-grid" id="cat-grid"></div>
+          </section>
+
+          <!-- ============ VIEW: cart / checkout ============ -->
+          <section class="view" id="view-cart" hidden>
+            <div class="deliv-card">
+              <span class="deliv-ico" aria-hidden="true">◕</span>
+              <div>
+                <div class="deliv-title" id="deliv-title">Delivery in 10 minutes</div>
+                <div class="deliv-sub" id="deliv-sub"></div>
+              </div>
+            </div>
+
+            <div class="pill-row" id="deliv-toggle">
+              <button class="pill is-on" data-mode="instant">Instant · 10 min</button>
+              <button class="pill" data-mode="schedule">Schedule for later</button>
+            </div>
+            <!-- Same day-tabs + chip pattern as the reminder picker
+                 (#reminder-days/#reminder-hours) — no native form control,
+                 same chip vocabulary as the rest of this app. One tier
+                 deeper than the reminder: day -> hour -> exact 15-minute
+                 mark, because a 3-hour window doesn't fit a service whose
+                 whole pitch is 10-minute delivery. -->
+            <div id="slots" class="slots" hidden>
+              <div class="custom-select" id="slot-days-container">
+                <div class="select-selected" id="slot-days-selected"
+                     role="button" tabindex="0" aria-haspopup="listbox"
+                     aria-expanded="false"></div>
+                <div class="select-items select-hide" id="slot-days-items"
+                     role="listbox"></div>
+              </div>
+              <div class="hour-chips" id="slot-hours"></div>
+              <div class="slot-remedy" id="slot-remedy"></div>
+            </div>
+
+            <div class="shop-card" id="cart-items"></div>
+            <div id="cart-omitted"></div>
+            <div class="shop-card bill" id="bill-card"></div>
+            <p class="illustrative-note">
+              Prices, discounts, ratings and every charge above are
+              <strong>illustrative</strong>. There is no compliant source for
+              real ones, so none are claimed.
+            </p>
+
+            <!-- Early payment — a method CHOICE, never a payment FORM. No
+                 card/UPI-ID field exists anywhere in this markup on purpose. -->
+            <div class="pay-block" id="pay-block" hidden>
+              <button class="btn btn-primary btn-block" id="pay-now-btn"></button>
+              <div class="pay-methods" id="pay-methods" hidden>
+                <div class="chip-row">
+                  <button class="chip" data-method="upi">UPI</button>
+                  <button class="chip" data-method="card">Card</button>
+                  <button class="chip" data-method="cod">Cash on Delivery</button>
+                </div>
+                <button class="btn btn-primary btn-block" id="pay-confirm-btn" disabled>
+                  Confirm
+                </button>
+              </div>
+              <div class="pay-receipt" id="pay-receipt" hidden></div>
+            </div>
+
+            <div id="cart-empty" class="empty-note">
+              Nothing in the cart yet — say “build my cart” in Chat, or add
+              something from a category.
+            </div>
+          </section>
+
+          <!-- ============ VIEW: chat ============ -->
+          <section class="view" id="view-chat">
+          <!-- ---------- chat: the primary surface ----------
+               The chat owns the scroll. The list and cart used to sit in this
+               same flow, which pushed the conversation off screen every time
+               either of them grew — so they now live in the dock below, out of
+               the way but one tap from view. -->
+          <section class="chat" id="chat"></section>
+
+          <!-- assembled occasion result -->
+          <section class="card" id="result-card" hidden>
+            <div class="card-head">
+              <h3 id="result-title">Result</h3>
+              <span class="count" id="result-budget"></span>
+            </div>
+            <div id="result-notes"></div>
+            <div id="result-items" class="list"></div>
+            <div id="result-suggestion"></div>
+            <div class="budget-bar" id="budget-bar" hidden>
+              <div class="budget-fill" id="budget-fill"></div>
+            </div>
+          </section>
+
+          <!-- outcome states other than ok -->
+          <section class="card outcome-card" id="outcome-card" hidden>
+            <div id="outcome-body"></div>
+          </section>
+          </section><!-- /view-chat -->
+
+        </div>
+
+        <!-- ---------- the dock ----------
+             Always visible, never in the chat's way. Two tabs, collapsed by
+             default; tapping one expands a short preview, and the list can go
+             fullscreen from there. -->
+        <div class="dock" id="dock">
+          <button class="dock-tab" id="dock-tab-list" aria-expanded="false"
+                  aria-controls="dock-panel">
+            <span class="dock-label">Your list</span>
+            <span class="dock-count" id="dock-list-count">0</span>
+            <span class="dock-reminder" id="dock-reminder" hidden>⏰</span>
+            <!-- The chevron is the affordance. Without it the strip reads as a
+                 label and nobody discovers that it opens. Empty on purpose:
+                 it is drawn in CSS off `.dock-tab.is-open`, so its direction
+                 has exactly one source. Putting a glyph here is what made a
+                 freshly loaded collapsed dock show a DOWN arrow. -->
+            <span class="dock-chev" id="dock-chev" aria-hidden="true"></span>
+          </button>
+
+          <div class="dock-panel" id="dock-panel" hidden>
+            <div id="dock-list" class="dock-view">
+              <div id="list" class="list list-compact"></div>
+              <div id="list-empty" class="empty-note">
+                Write what you need as you think of it.
+              </div>
+              <button class="btn btn-ghost btn-block" id="open-list-full">
+                Open full list
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- input sits in the bottom third: the natural thumb arc -->
+        <div class="composer">
+          <div class="chips" id="chips"></div>
+          <div class="composer-row">
+            <input id="input" class="composer-input" autocomplete="off"
+                   aria-label="Message the assistant">
+            <button id="send" class="btn btn-primary btn-send"
+                    aria-label="Send">→</button>
+          </div>
+          <div class="composer-hint" id="composer-hint"></div>
+        </div>
+
+        <!-- Bottom tabs. The storefront and the chat are peers: browsing is
+             how people already shop, and the list is the thing this product
+             is actually arguing for. -->
+        <nav class="tabbar" id="tabbar">
+          <button class="tab is-on" data-view="store">
+            <span class="tab-ico" aria-hidden="true">⌂</span>Home</button>
+          <!-- A speech bubble, not the ▤ list mark this carried: the list is
+               reachable from every view (the dock), so labelling one tab
+               "List" described the wrong thing. This tab is the assistant. -->
+          <button class="tab" data-view="chat">
+            <span class="tab-ico" aria-hidden="true">🗩</span>Chat</button>
+          <button class="tab" data-view="cats">
+            <span class="tab-ico" aria-hidden="true">⊞</span>Categories</button>
+          <button class="tab" data-view="cart">
+            <span class="tab-ico" aria-hidden="true">⛃</span>Cart
+            <span class="tab-badge" id="tab-cart-badge" hidden></span></button>
+        </nav>
+
+        <div class="proto-mark proto-mark-app">
+          Concept prototype — not affiliated with Blinkit
+        </div>
+        <div class="home-bar"></div>
+      </section>
+
+      <!-- ---------- fullscreen: the whole list ----------
+           No price, no quantity, no per-item reminder. Those are decisions
+           about a PRODUCT, and this screen is about what you still need. The
+           reminder here covers the whole shop, which is the useful unit. -->
+      <section class="sheet" id="sheet-list" hidden>
+        <div class="status-bar status-bar-app">
+          <span>9:41</span><span class="status-icons">▮▮▮ ⌁</span>
+        </div>
+        <header class="app-head">
+          <button class="back" id="sheet-list-back" aria-label="Close full list">‹</button>
+          <span class="wordmark">Your list</span>
+          <span class="delivery" id="sheet-list-count"></span>
+        </header>
+
+        <div class="sheet-body">
+          <button class="btn btn-ghost btn-block" id="list-remind">
+            ⏰ Remind me about this list
+          </button>
+          <!-- Picking a time, not assuming one — the old version fired
+               "tomorrow 9am" on every tap, unconditionally. Day tabs + an
+               hour-chip row instead of a native date input — this app never
+               shows OS form chrome anywhere else (the composer even hand-
+               builds its own mock keyboard), so the picker stays in the
+               same chip/pill vocabulary as everything around it. -->
+          <div class="reminder-picker" id="reminder-picker" hidden>
+            <div class="chip-row" id="reminder-chips">
+              <button class="chip" data-in="1h">In 1 hour</button>
+            </div>
+            <div class="pill-row" id="reminder-days">
+              <button class="pill is-on" data-day="today">Today</button>
+              <button class="pill" data-day="tomorrow">Tomorrow</button>
+            </div>
+            <div class="hour-chips" id="reminder-hours"></div>
+          </div>
+          <div class="reminder-set" id="reminder-set" hidden></div>
+
+          <div id="sheet-list-items" class="list"></div>
+          <div id="sheet-list-empty" class="empty-note">
+            Nothing on the list yet.
+          </div>
+        </div>
+
+        <div class="sheet-foot">
+          <button class="btn btn-primary btn-block" id="sheet-build-cart">
+            Build cart
+          </button>
+        </div>
+        <div class="proto-mark proto-mark-app">
+          Concept prototype — not affiliated with Blinkit
+        </div>
+        <div class="home-bar"></div>
+      </section>
+
+      <!-- ---------- fullscreen: browse a category ----------
+           Left rail of sibling categories, filter row, two-column product
+           grid. The rail is what makes a category feel like a shelf rather
+           than a search result. -->
+      <section class="sheet sheet-shop" id="sheet-browse" hidden>
+        <div class="status-bar status-bar-app">
+          <span>9:41</span><span class="status-icons">▮▮▮ ⌁</span>
+        </div>
+        <header class="app-head plain-head">
+          <button class="back" id="sheet-browse-back" aria-label="Back">‹</button>
+          <span class="wordmark" id="browse-title">Browse</span>
+          <span class="delivery" id="browse-count"></span>
+        </header>
+
+        <div class="browse-split">
+          <aside class="cat-rail" id="cat-rail" aria-label="Categories"></aside>
+          <div class="browse-col">
+            <div class="filter-row" id="filter-row">
+              <button class="filter-chip" data-sort="rating">Sort · Rating ▾</button>
+              <button class="filter-chip" data-sort="price">Price ▾</button>
+              <button class="filter-chip" data-sort="discount">Discount ▾</button>
+            </div>
+            <div class="prod-grid" id="browse-body"></div>
+          </div>
+        </div>
+        <div class="proto-mark proto-mark-app">
+          Concept prototype — not affiliated with Blinkit
+        </div>
+        <div class="home-bar"></div>
+      </section>
+
+      <!-- ---------- fullscreen: search ---------- -->
+      <section class="sheet sheet-shop" id="sheet-search" hidden>
+        <div class="status-bar status-bar-app">
+          <span>9:41</span><span class="status-icons">▮▮▮ ⌁</span>
+        </div>
+        <header class="app-head plain-head">
+          <button class="back" id="sheet-search-back" aria-label="Back">‹</button>
+          <div class="search-input-wrap" style="flex:1; margin-right: 16px;">
+            <input type="text" id="search-input" class="composer-input" style="width: 100%; border: 1px solid #ccc; padding: 8px; border-radius: 8px;" placeholder="Search for products...">
+          </div>
+        </header>
+
+        <div class="browse-split" style="flex-direction: column;">
+          <div class="browse-col" style="width: 100%;">
+            <div class="prod-grid" id="search-body">
+              <div class="empty-note">Type to search products</div>
+            </div>
+          </div>
+        </div>
+        <div class="proto-mark proto-mark-app">
+          Concept prototype — not affiliated with Blinkit
+        </div>
+        <div class="home-bar"></div>
+      </section>
+
+      <!-- Floating cart pill. A child of the PHONE, not of any one screen, so
+           it follows you across the storefront AND over the fullscreen browse
+           sheet — which is the whole point of it. Shows an item COUNT, never a
+           running total: a price on a permanently visible control is a reason
+           to stop before opening it. -->
+      <button class="cart-pill" id="cart-pill" hidden>
+        <span class="pill-thumbs" id="pill-thumbs" aria-hidden="true"></span>
+        <span class="pill-main">
+          <span class="pill-title">View cart</span>
+          <span class="pill-sub" id="pill-sub"></span>
+        </span>
+        <span class="pill-chev" aria-hidden="true">›</span>
+      </button>
+    </div>
+
+    <p class="phone-caption">
+      One frame, two states. Adding an item never leaves the home screen —
+      capture happens <em>before</em> an app is chosen, which is the whole
+      claim. Tapping the list opens the same items as a cart, which is what
+      proves both surfaces share one list rather than being two mockups.
+    </p>
+  </main>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

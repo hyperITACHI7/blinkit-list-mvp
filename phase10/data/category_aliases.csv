@@ -1,0 +1,98 @@
+# Category aliases — the L1/L2 counterpart of leaf.synonyms.
+#
+# One row per alias. `cat_name` must match an existing leaf.l1 or leaf.l2
+# value EXACTLY; load_categories.py refuses to load a row that names a
+# category the taxonomy doesn't have, so a typo here fails loudly at build
+# time rather than silently never matching.
+#
+# Do not add an alias that is already a leaf name or leaf synonym — the leaf
+# resolver runs first and would win anyway, so the row would be dead weight.
+# load_categories.py reports collisions.
+alias,level,cat_name
+groceries,l1,Grocery & staples
+staples,l1,Grocery & staples
+ration,l1,Grocery & staples
+kirana,l1,Grocery & staples
+fruits,l1,Fruits & vegetables
+vegetables,l1,Fruits & vegetables
+sabzi,l1,Fruits & vegetables
+fruits and vegetables,l1,Fruits & vegetables
+dairy,l1,Dairy & breakfast
+breakfast,l1,Dairy & breakfast
+snacks,l1,Snacks & munchies
+munchies,l1,Snacks & munchies
+namkeen,l1,Snacks & munchies
+drinks,l1,Beverages
+beverages,l1,Beverages
+cold drinks,l1,Beverages
+sauces,l1,Sauces & condiments
+condiments,l1,Sauces & condiments
+instant food,l1,Ready to eat
+household,l1,Household essentials
+household items,l1,Household essentials
+home essentials,l1,Household essentials
+cleaning supplies,l2,Cleaning
+personal care,l1,Personal care
+toiletries,l1,Personal care
+cosmetics,l1,Beauty & cosmetics
+makeup,l1,Beauty & cosmetics
+beauty,l1,Beauty & cosmetics
+medicines,l1,Pharmacy & wellness
+pharmacy,l1,Pharmacy & wellness
+chemist,l1,Pharmacy & wellness
+baby products,l1,Baby care
+baby items,l1,Baby care
+pet supplies,l1,Pet care
+pet food,l1,Pet care
+electronics,l1,Electronics accessories
+gadgets,l1,Electronics accessories
+tech,l1,Electronics accessories
+computer accessories,l2,Computer peripherals
+stationery,l1,Stationery & office
+office supplies,l1,Stationery & office
+school supplies,l1,Stationery & office
+books,l2,Books & reading
+college books,l2,Books & reading
+reading,l2,Books & reading
+merch,l1,Pop culture & fandom
+fandom,l1,Pop culture & fandom
+collectibles,l1,Pop culture & fandom
+pop culture,l1,Pop culture & fandom
+fashion,l1,Fashion & accessories
+clothes,l1,Fashion & accessories
+clothing,l1,Fashion & accessories
+garments,l1,Fashion & accessories
+apparel,l1,Fashion & accessories
+kapde,l1,Fashion & accessories
+mens clothing,l2,Men's clothing
+men clothing,l2,Men's clothing
+mens wear,l2,Men's clothing
+menswear,l2,Men's clothing
+gents clothing,l2,Men's clothing
+womens clothing,l2,Women's clothing
+women clothing,l2,Women's clothing
+womens wear,l2,Women's clothing
+womenswear,l2,Women's clothing
+ladies clothing,l2,Women's clothing
+jewellery,l2,Jewellery
+innerwear,l2,Innerwear & basics
+kitchen,l2,Kitchenware & crockery
+kitchen items,l2,Kitchenware & crockery
+# "kichin" measures 0.154 against "kitchen" — the same score "fashion" gets
+# against "Grocery & staples", so no trigram floor can catch it without
+# admitting nonsense. Dropping the 't' destroys almost every shared trigram.
+# This is D2 again: a hand-written entry carries what fuzzy matching cannot,
+# and that is the finding rather than a gap to engineer around.
+kichin,l2,Kitchenware & crockery
+kichan,l2,Kitchenware & crockery
+kitchenware,l2,Kitchenware & crockery
+crockery,l2,Kitchenware & crockery
+utensils,l2,Kitchenware & crockery
+bartan,l2,Kitchenware & crockery
+cookware,l2,Kitchenware & crockery
+car,l1,Automotive
+car accessories,l1,Automotive
+car items,l1,Automotive
+automotive,l1,Automotive
+auto accessories,l1,Automotive
+vehicle accessories,l1,Automotive

@@ -1,0 +1,46 @@
+# S5 — authored occasion lists.
+#
+# WHY THIS FILE EXISTS
+# Events and situations have no ground-truth source the way recipes are ground
+# truth for dishes. S2 (LLM) proposes broadly but does not reliably produce the
+# obviously-required items, so every event failed the §6.7 core-recall bar and
+# was correctly marked unservable.
+#
+# Two of them are load-bearing for the deliverable: "birthday party" is the
+# named example in problem_statementMVP.md §6.3 and design_brief_prompt.md §4
+# and is already a built screen; "weekly groceries" backs the widget's
+# populated state. Phase 4 would render screens with no data behind them.
+#
+# §6.7 budgets roughly half a day of human time for exactly this. This file
+# spends a fraction of it on the two occasions that block the build. The other
+# twelve stay unservable and stay in TODO.md — authoring all fourteen would be
+# the bulk hand-authoring the original requirement asked to minimise.
+#
+# HOW THESE WERE WRITTEN — this matters for whether the check still means
+# anything. Each list is a REALISTIC COMPLETE list for the occasion, written
+# as a person would actually shop it. They are NOT copies of the core items in
+# core_items.csv. If they were, core-item recall would be circular and would
+# prove nothing. The core items are the obvious subset; they fall out of an
+# honest list naturally rather than being the target.
+#
+# Epistemic status: an authored list is a STATED REQUIREMENT, the same standing
+# as a recipe's ingredient list. It therefore auto-accepts on its own in the
+# gate, exactly as S1 does — and for the same reason.
+occasion,items
+birthday party,cola|lemon soda|potato chips|mixture namkeen|milk chocolate|wafer chocolate|popcorn|paper napkins|disposable plates|disposable cups|candles|gulab jamun|packaged water|nachos
+weekly groceries,toned milk|whole wheat atta|onion|potato|tomato|basmati rice|toor dal|sunflower oil|salt|sugar|curd|eggs|bread|tea leaves|dishwash liquid|coriander leaves
+
+# Added 2026-07-29 (Phase 7 Part C) — same standing as the two lists above:
+# a realistic, complete list a shopper would actually want, written before
+# the pipeline ran and NOT copied from core_items.csv (same discipline noted
+# at the top of this file).
+gift for a marvel fan,superhero action figure|superhero graphic t-shirt|character poster|collectible mini figure|character mug|fandom cap
+gift for an anime fan,anime figure|superhero graphic t-shirt|character poster|fandom sticker pack|character notebook|collectible mini figure
+
+# Added 2026-07-29 — tech/stationery/fashion catalog expansion. Same
+# discipline: realistic complete lists, written before the pipeline ran,
+# not copied from core_items.csv.
+pc setup,wireless mouse|wireless keyboard|computer monitor|webcam|laptop stand|usb hub|hdmi cable|mouse pad|cable organiser|bluetooth speaker
+school stationery,notebook|diary|ballpoint pen|gel pen|pencil|eraser|sharpener|highlighter|sticky notes|school bag|glue stick|scissors
+office supplies,notebook|ballpoint pen|highlighter|sticky notes|a4 paper ream|stapler|glue stick
+office wear essentials,wallet|belt|wristwatch|sunglasses

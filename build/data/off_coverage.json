@@ -1,0 +1,273 @@
+{
+  "verdict": "TIER_A_PARTIAL",
+  "total_india": 1080,
+  "total_world": 132220,
+  "categories": [
+    {
+      "l1": "Dairy",
+      "tag": "en:milks",
+      "india": 205,
+      "world": 18329,
+      "usable_in_sample": 3,
+      "samples": [
+        {
+          "brands": "Amul",
+          "code": "8901262200196",
+          "image_front_small_url": "https://images.openfoodfacts.org/images/products/890/126/220/0196/front_en.54.200.jpg",
+          "product_name": "Amul Masti Spiced Buttermilk 200ml",
+          "quantity": "200mL"
+        },
+        {
+          "brands": "Amul, Amul taaza",
+          "code": "8901262260121",
+          "image_front_small_url": "https://images.openfoodfacts.org/images/products/890/126/226/0121/front_en.52.200.jpg",
+          "product_name": "Amul Taaza Milky Milk",
+          "quantity": "500 ml"
+        },
+        {
+          "brands": "Gokul",
+          "code": "8908000794023",
+          "image_front_small_url": "https://images.openfoodfacts.org/images/products/890/800/079/4023/front_en.3.200.jpg",
+          "product_name": "Pasteurised full cream milk"
+        }
+      ]
+    },
+    {
+      "l1": "Dairy",
+      "tag": "en:yogurts",
+      "india": 149,
+      "world": 36042,
+      "usable_in_sample": 3,
+      "samples": [
+        {
+          "brands": "Milky Mist",
+          "code": "8904083303077",
+          "image_front_small_url": "https://images.openfoodfacts.org/images/products/890/408/330/3077/front_en.10.200.jpg",
+          "product_name": "Farm Fresh Sahi Plain Yoghurt",
+          "quantity": "1kg"
+        },
+        {
+          "brands": "Amul",
+          "code": "8901262200189",
+          "image_front_small_url": "https://images.openfoodfacts.org/images/products/890/126/220/0189/front_en.26.200.jpg",
+          "product_name": "Amul Lassi 200ml",
+          "quantity": "200mL"
+        },
+        {
+          "brands": "Amul",
+          "code": "8901262151696",
+          "image_front_small_url": "https://images.openfoodfacts.org/images/products/890/126/215/1696/front_en.43.200.jpg",
+          "product_name": "Amul Lassi 250 ml",
+          "quantity": "250 ml"
+        }
+      ]
+    },
+    {
+      "l1": "Dairy",
+      "tag": "en:cheeses",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Dairy",
+      "tag": "en:butters",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Snacks",
+      "tag": "en:salty-snacks",
+      "india": 446,
+      "world": 45382,
+      "usable_in_sample": 3,
+      "samples": [
+        {
+          "brands": "Balaji",
+          "code": "8906010500764",
+          "product_name": "balaji wafers chataka pataka",
+          "quantity": "25g"
+        },
+        {
+          "brands": "Balaji",
+          "code": "8906010502232",
+          "image_front_small_url": "https://images.openfoodfacts.org/images/products/890/601/050/2232/front_en.6.200.jpg",
+          "product_name": "Balaji wafers panjabi tadka",
+          "quantity": "22g"
+        },
+        {
+          "brands": "Balaji",
+          "code": "8906010500900",
+          "image_front_small_url": "https://images.openfoodfacts.org/images/products/890/601/050/0900/front_en.20.200.jpg",
+          "product_name": "wheels",
+          "quantity": "22 g"
+        }
+      ]
+    },
+    {
+      "l1": "Snacks",
+      "tag": "en:biscuits",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Snacks",
+      "tag": "en:chocolates",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Snacks",
+      "tag": "en:chips-and-fries",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Beverages",
+      "tag": "en:carbonated-drinks",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Beverages",
+      "tag": "en:teas",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Beverages",
+      "tag": "en:coffees",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Beverages",
+      "tag": "en:fruit-juices",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Staples",
+      "tag": "en:flours",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Staples",
+      "tag": "en:rice",
+      "india": 60,
+      "world": 10295,
+      "usable_in_sample": 2,
+      "samples": [
+        {
+          "brands": "Vijay",
+          "code": "8906080349652",
+          "ecoscore_tags": [
+            "e"
+          ],
+          "image_front_small_url": "https://images.openfoodfacts.org/images/products/890/608/034/9652/front_en.7.200.jpg",
+          "product_name": "Murmura, Kurmura",
+          "quantity": "500g"
+        },
+        {
+          "brands": "Daawat",
+          "code": "8901537074354",
+          "image_front_small_url": "https://images.openfoodfacts.org/images/products/890/153/707/4354/front_en.20.200.jpg",
+          "product_name": "brown rice",
+          "quantity": "1kg"
+        }
+      ]
+    },
+    {
+      "l1": "Staples",
+      "tag": "en:legumes",
+      "india": 220,
+      "world": 22172,
+      "usable_in_sample": 2,
+      "samples": [
+        {
+          "brands": "Haldiram's",
+          "code": "8904004403718",
+          "image_front_small_url": "https://images.openfoodfacts.org/images/products/890/400/440/3718/front_en.4.200.jpg",
+          "product_name": "Moong Dal",
+          "quantity": "18"
+        },
+        {
+          "brands": "Haldiram",
+          "code": "8904004403732",
+          "ecoscore_tags": [
+            "unknown"
+          ],
+          "image_front_small_url": "https://images.openfoodfacts.org/images/products/890/400/440/3732/front_en.8.200.jpg",
+          "product_name": "Haldiram moong dal",
+          "quantity": "200 g"
+        }
+      ]
+    },
+    {
+      "l1": "Staples",
+      "tag": "en:vegetable-oils",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Staples",
+      "tag": "en:spices",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Staples",
+      "tag": "en:sugars",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Breakfast",
+      "tag": "en:breakfast-cereals",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Breakfast",
+      "tag": "en:breads",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Breakfast",
+      "tag": "en:jams",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Breakfast",
+      "tag": "en:honeys",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Ready to eat",
+      "tag": "en:instant-noodles",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Ready to eat",
+      "tag": "en:soups",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Condiments",
+      "tag": "en:sauces",
+      "india": null,
+      "world": null
+    },
+    {
+      "l1": "Condiments",
+      "tag": "en:pickles",
+      "india": null,
+      "world": null
+    }
+  ]
+}

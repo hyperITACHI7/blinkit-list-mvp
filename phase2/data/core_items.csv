@@ -1,0 +1,53 @@
+# §6.7 — the completeness check. THE failure mode that matters most:
+# "missing the candles kills credibility permanently."
+#
+# For each occasion, 3-5 items a reasonable person would call OBVIOUSLY
+# REQUIRED. This is VERIFICATION, not authoring — it measures whether the
+# pipeline found them, and it is deliberately written BEFORE looking at what
+# the pipeline produced, so it cannot be tuned to flatter the result.
+#
+# An occasion whose core-recall falls below the bar is marked NOT servable.
+# A missing feature is survivable; a confidently wrong list is not.
+occasion,core_items
+rajma,rajma|onion|tomato|basmati rice
+chole,kabuli chana|onion|tomato
+shahi paneer,paneer|fresh cream|tomato
+palak paneer,paneer|palak|onion
+dal tadka,toor dal|jeera|haldi
+dal makhani,urad dal|butter|fresh cream
+aloo gobhi,potato|cauliflower|haldi
+jeera rice,basmati rice|jeera|ghee
+veg pulao,basmati rice|onion|garam masala
+poha,poha|onion|rai
+upma,sooji rava|onion|rai
+paratha,whole wheat atta|potato|ghee
+kadhi,besan|curd|haldi
+raita,curd|jeera|salt
+masala chai,tea leaves|toned milk|sugar
+maggi,instant noodles|onion
+pasta,pasta|tomato puree|cheese slices
+sandwich,bread|butter|cheese slices
+birthday party,candles|paper napkins|disposable plates|cola
+house party,potato chips|cola|paper napkins|disposable cups
+diwali,ghee|almonds|cashews|candles
+holi,potato chips|cola|toned milk
+guests coming,tea leaves|toned milk|potato chips|sugar
+weekly groceries,toned milk|whole wheat atta|onion|potato
+movie night,popcorn|cola|potato chips
+road trip,potato chips|packaged water|mixture namkeen
+picnic,potato chips|packaged water|bread
+monsoon evening,tea leaves|instant noodles|mixture namkeen
+exam night,instant coffee|instant noodles|milk chocolate
+midnight cravings,instant noodles|potato chips|milk chocolate
+new flat setup,dishwash liquid|garbage bags|salt|toilet cleaner
+someone unwell,ors sachets|packaged water|paracetamol
+khichdi,moong dal|basmati rice|haldi
+biryani,basmati rice|garam masala|onion|curd
+idli,urad dal|sooji rava|salt
+dosa,urad dal|sooji rava|potato
+gift for a marvel fan,superhero action figure|superhero graphic t-shirt|character poster
+gift for an anime fan,anime figure|superhero graphic t-shirt|character poster
+pc setup,wireless mouse|wireless keyboard|computer monitor|webcam
+school stationery,notebook|pencil|eraser|school bag
+office supplies,notebook|ballpoint pen|a4 paper ream
+office wear essentials,wallet|belt|wristwatch

@@ -1,0 +1,42 @@
+# S1 — dish -> ingredient terms.
+#
+# LICENCE NOTE (edgecaseMVP.md 2.1, a P0 gate):
+# The architecture proposed "public Indian-recipe datasets" as S1. Most such
+# datasets are themselves scraped from commercial recipe sites and are NOT
+# redistributable, which would contradict Design Goal 2 (compliance-first
+# sourcing) — the same principle that ruled out scraping the live catalogue.
+#
+# Resolution: these ingredient lists are authored directly rather than
+# imported. Ingredient lists for classic dishes are common culinary knowledge,
+# not creative expression, and authoring ~18 of them costs an hour. The source
+# is recorded honestly as S1_recipe with provenance 'authored', not as an
+# imported corpus.
+#
+# Terms are written the way a person would say them; they are resolved to
+# leaves through the SAME threshold-gated matcher the other sources use
+# (build/resolve.py), so a term with no leaf produces zero rows.
+#
+# Format: dish_phrase,ingredient terms separated by |
+dish,ingredients
+rajma,rajma|onion|tomato|ginger|garlic|jeera|haldi|mirchi powder|dhaniya powder|garam masala|hing|sunflower oil|salt|coriander leaves|basmati rice
+chole,kabuli chana|onion|tomato|ginger|garlic|jeera|haldi|mirchi powder|garam masala|chaat masala|sunflower oil|salt|coriander leaves
+shahi paneer,paneer|onion|tomato|fresh cream|butter|kaju|ginger|garlic|garam masala|kasuri methi|haldi|mirchi powder|salt|coriander leaves
+palak paneer,paneer|palak|onion|tomato|ginger|garlic|green chilli|jeera|garam masala|fresh cream|sunflower oil|salt
+dal tadka,toor dal|onion|tomato|ginger|garlic|jeera|haldi|mirchi powder|hing|ghee|salt|coriander leaves
+dal makhani,urad dal|rajma|butter|fresh cream|onion|tomato|ginger|garlic|garam masala|kasuri methi|salt
+aloo gobhi,potato|cauliflower|onion|tomato|ginger|jeera|haldi|mirchi powder|dhaniya powder|sunflower oil|salt|coriander leaves
+jeera rice,basmati rice|jeera|ghee|salt|tej patta
+veg pulao,basmati rice|onion|potato|cauliflower|frozen peas|ginger|garlic|garam masala|tej patta|elaichi|dalchini|ghee|salt
+poha,poha|onion|potato|green chilli|rai|haldi|jeera|sunflower oil|salt|lemon|coriander leaves
+upma,sooji rava|onion|green chilli|ginger|rai|urad dal|sunflower oil|salt|lemon|coriander leaves
+paratha,whole wheat atta|potato|onion|green chilli|jeera|haldi|salt|ghee|curd
+kadhi,besan|curd|onion|ginger|green chilli|haldi|jeera|rai|hing|sunflower oil|salt
+raita,curd|onion|tomato|jeera|salt|mirchi powder|coriander leaves
+masala chai,tea leaves|toned milk|sugar|elaichi|ginger|dalchini
+maggi,instant noodles|onion|tomato|green chilli|salt
+pasta,pasta|tomato puree|onion|garlic|capsicum|cheese slices|fresh cream|salt|tomato ketchup
+sandwich,bread|butter|tomato|onion|capsicum|cheese slices|chaat masala|tomato ketchup|salt
+khichdi,basmati rice|moong dal|onion|tomato|ginger|jeera|haldi|sunflower oil|salt|ghee
+biryani,basmati rice|onion|tomato|potato|cauliflower|frozen peas|ginger|garlic|garam masala|tej patta|elaichi|dalchini|ghee|salt|curd|coriander leaves
+idli,urad dal|sooji rava|salt|sunflower oil
+dosa,urad dal|sooji rava|potato|onion|green chilli|rai|haldi|sunflower oil|salt|curd

@@ -1,0 +1,265 @@
+l1,l2,leaf_name,synonyms,consideration_cost,sensitive,ubiquitous
+Grocery & staples,Atta & flours,Whole wheat atta,atta|gehu atta|wheat flour|chakki atta,1,false,false
+Grocery & staples,Atta & flours,Maida,maida|refined flour|all purpose flour,1,false,false
+Grocery & staples,Atta & flours,Besan,besan|gram flour|chana flour,1,false,false
+Grocery & staples,Atta & flours,Sooji rava,sooji|suji|rava|semolina,1,false,false
+Grocery & staples,Atta & flours,Ragi flour,ragi|nachni|finger millet flour,2,false,false
+Grocery & staples,Rice & grains,Basmati rice,basmati|chawal|rice,1,false,false
+Grocery & staples,Rice & grains,Sona masoori rice,sona masoori|masoori rice|chawal,1,false,false
+Grocery & staples,Rice & grains,Poha,poha|flattened rice|chivda base,1,false,false
+Grocery & staples,Rice & grains,Daliya,daliya|broken wheat|cracked wheat,2,false,false
+Grocery & staples,Dals & pulses,Toor dal,toor dal|arhar dal|tur dal|pigeon pea,1,false,false
+Grocery & staples,Dals & pulses,Moong dal,moong dal|mung dal|green gram split,1,false,false
+Grocery & staples,Dals & pulses,Chana dal,chana dal|bengal gram split,1,false,false
+Grocery & staples,Dals & pulses,Rajma,rajma|kidney beans,1,false,false
+Grocery & staples,Dals & pulses,Kabuli chana,kabuli chana|chole|chickpeas|safed chana,1,false,false
+Grocery & staples,Dals & pulses,Urad dal,urad dal|black gram split,1,false,false
+Grocery & staples,Dals & pulses,Masoor dal,masoor dal|red lentil,1,false,false
+Grocery & staples,Edible oils,Sunflower oil,sunflower oil|surajmukhi tel|cooking oil,1,false,true
+Grocery & staples,Edible oils,Mustard oil,mustard oil|sarson ka tel|kachi ghani,1,false,false
+Grocery & staples,Edible oils,Ghee,ghee|desi ghee|clarified butter,1,false,false
+Grocery & staples,Edible oils,Groundnut oil,groundnut oil|mungfali tel|peanut oil,1,false,false
+Grocery & staples,Spices whole,Jeera,jeera|cumin seeds|zeera,1,false,false
+Grocery & staples,Spices whole,Rai sarson,rai|sarson|mustard seeds,1,false,false
+Grocery & staples,Spices whole,Hing,hing|asafoetida|heeng,1,false,false
+Grocery & staples,Spices whole,Elaichi,elaichi|cardamom|choti elaichi,2,false,false
+Grocery & staples,Spices whole,Tej patta,tej patta|bay leaf,1,false,false
+Grocery & staples,Spices whole,Dalchini,dalchini|cinnamon,1,false,false
+Grocery & staples,Spices ground,Haldi powder,haldi|turmeric powder|halad,1,false,true
+Grocery & staples,Spices ground,Mirchi powder,lal mirch|red chilli powder|mirchi powder,1,false,true
+Grocery & staples,Spices ground,Dhaniya powder,dhaniya powder|coriander powder,1,false,false
+Grocery & staples,Spices ground,Garam masala,garam masala|masala,1,false,false
+Grocery & staples,Spices ground,Kasuri methi,kasuri methi|dried fenugreek leaves,2,false,false
+Grocery & staples,Spices ground,Chaat masala,chaat masala,1,false,false
+Grocery & staples,Salt & sugar,Salt,namak|salt|iodised salt,1,false,true
+Grocery & staples,Salt & sugar,Sugar,cheeni|sugar|shakkar,1,false,true
+Grocery & staples,Salt & sugar,Jaggery,gud|jaggery|gur,1,false,false
+Grocery & staples,Dry fruits,Almonds,badam|almonds,2,false,false
+Grocery & staples,Dry fruits,Cashews,kaju|cashew nuts,2,false,false
+Grocery & staples,Dry fruits,Raisins,kishmish|raisins,1,false,false
+Grocery & staples,Dry fruits,Makhana,makhana|fox nuts|lotus seeds,2,false,false
+Fruits & vegetables,Vegetables,Onion,pyaz|onion|kanda,1,false,true
+Fruits & vegetables,Vegetables,Tomato,tamatar|tomato,1,false,true
+Fruits & vegetables,Vegetables,Potato,aloo|potato|batata,1,false,true
+Fruits & vegetables,Vegetables,Coriander leaves,kothmir|dhaniya|coriander|cilantro|hara dhaniya,1,false,false
+Fruits & vegetables,Vegetables,Green chilli,hari mirch|green chilli|mirchi,1,false,false
+Fruits & vegetables,Vegetables,Ginger,adrak|ginger,1,false,false
+Fruits & vegetables,Vegetables,Garlic,lehsun|garlic,1,false,false
+Fruits & vegetables,Vegetables,Capsicum,shimla mirch|capsicum|bell pepper,1,false,false
+Fruits & vegetables,Vegetables,Cauliflower,gobhi|phool gobhi|cauliflower,1,false,false
+Fruits & vegetables,Vegetables,Spinach,palak|spinach,1,false,false
+Fruits & vegetables,Vegetables,Lemon,nimbu|lemon|lime,1,false,false
+Fruits & vegetables,Fruits,Banana,kela|banana,1,false,false
+Fruits & vegetables,Fruits,Apple,seb|apple,1,false,false
+Fruits & vegetables,Fruits,Mango,aam|mango,1,false,false
+Fruits & vegetables,Fruits,Pomegranate,anar|pomegranate,2,false,false
+Dairy & breakfast,Milk,Toned milk,doodh|milk|toned milk,1,false,true
+Dairy & breakfast,Milk,Full cream milk,full cream milk|doodh,1,false,false
+Dairy & breakfast,Curd & paneer,Curd,dahi|curd|yoghurt|yogurt,1,false,false
+Dairy & breakfast,Curd & paneer,Paneer,paneer|cottage cheese,1,false,false
+Dairy & breakfast,Curd & paneer,Buttermilk,chaas|buttermilk|majjige,1,false,false
+Dairy & breakfast,Butter & cheese,Butter,makhan|butter,1,false,false
+Dairy & breakfast,Butter & cheese,Cheese slices,cheese|cheese slice,1,false,false
+Dairy & breakfast,Butter & cheese,Fresh cream,cream|fresh cream|malai,1,false,false
+Dairy & breakfast,Eggs,Eggs,anda|eggs|ande,1,false,false
+Dairy & breakfast,Bread & bakery,Bread,bread|pav|double roti,1,false,false
+Dairy & breakfast,Bread & bakery,Rusk,rusk|toast|papa,1,false,false
+Dairy & breakfast,Cereal & spreads,Cornflakes,cornflakes|breakfast cereal,2,false,false
+Dairy & breakfast,Cereal & spreads,Oats,oats|dalia oats,1,false,false
+Dairy & breakfast,Cereal & spreads,Peanut butter,peanut butter|mungfali butter,2,false,false
+Dairy & breakfast,Cereal & spreads,Jam,jam|fruit jam|murabba,1,false,false
+Dairy & breakfast,Cereal & spreads,Honey,shahad|honey,1,false,false
+Snacks & munchies,Namkeen,Aloo bhujia,bhujia|aloo bhujia|sev|aloo sev,1,false,false
+Snacks & munchies,Namkeen,Mixture namkeen,mixture|namkeen|chivda,1,false,false
+Snacks & munchies,Namkeen,Moong dal namkeen,moong dal namkeen|fried moong dal,1,false,false
+Snacks & munchies,Namkeen,Khakhra,khakhra,2,false,false
+Snacks & munchies,Chips & crisps,Potato chips,chips|wafers|potato chips|aloo chips,1,false,false
+Snacks & munchies,Chips & crisps,Nachos,nachos|tortilla chips,2,false,false
+Snacks & munchies,Chips & crisps,Popcorn,popcorn|makai popcorn,1,false,false
+Snacks & munchies,Biscuits,Marie biscuits,marie|marie biscuit|tea biscuit,1,false,false
+Snacks & munchies,Biscuits,Cream biscuits,cream biscuit|bourbon,1,false,false
+Snacks & munchies,Biscuits,Digestive biscuits,digestive biscuit|hi fibre biscuit,2,false,false
+Snacks & munchies,Chocolates,Milk chocolate,chocolate|dairy milk|milk chocolate,1,false,false
+Snacks & munchies,Chocolates,Dark chocolate,dark chocolate,2,false,false
+Snacks & munchies,Chocolates,Wafer chocolate,kitkat|wafer chocolate,1,false,false
+Snacks & munchies,Sweets,Gulab jamun,gulab jamun|mithai,2,false,false
+Snacks & munchies,Sweets,Soan papdi,soan papdi|patisa,2,false,false
+Beverages,Soft drinks,Cola,cola|coke|pepsi|soft drink|thanda,1,false,false
+Beverages,Soft drinks,Lemon soda,sprite|limca|lemon soda|nimbu soda,1,false,false
+Beverages,Juices,Mango juice,maaza|mango juice|aam juice,1,false,false
+Beverages,Juices,Mixed fruit juice,fruit juice|mixed fruit,1,false,false
+Beverages,Tea & coffee,Tea leaves,chai patti|tea|chai|tea leaves,1,false,false
+Beverages,Tea & coffee,Green tea,green tea,2,false,false
+Beverages,Tea & coffee,Instant coffee,coffee|instant coffee|nescafe,1,false,false
+Beverages,Health drinks,Energy drink powder,horlicks|bournvita|health drink,2,false,false
+Beverages,Water,Packaged water,water|mineral water|bisleri|paani,1,false,true
+Ready to eat,Instant noodles,Instant noodles,maggi|noodles|instant noodles|2 minute noodles,1,false,false
+Ready to eat,Instant noodles,Cup noodles,cup noodles,1,false,false
+Ready to eat,Pasta & soup,Pasta,pasta|macaroni,1,false,false
+Ready to eat,Pasta & soup,Instant soup,soup|instant soup,1,false,false
+Ready to eat,Ready meals,Ready to eat curry,ready to eat|instant curry,2,false,false
+Ready to eat,Frozen,Frozen paratha,frozen paratha|paratha,1,false,false
+Ready to eat,Frozen,Frozen peas,frozen matar|frozen peas,1,false,false
+Sauces & condiments,Sauces,Tomato ketchup,ketchup|tomato sauce|sauce,1,false,false
+Sauces & condiments,Sauces,Soy sauce,soy sauce|soya sauce,1,false,false
+Sauces & condiments,Sauces,Chilli sauce,chilli sauce|schezwan sauce,1,false,false
+Sauces & condiments,Pickles,Mango pickle,achar|aam ka achar|mango pickle,1,false,false
+Sauces & condiments,Pickles,Mixed pickle,mixed achar|mixed pickle,1,false,false
+Sauces & condiments,Pastes,Ginger garlic paste,adrak lehsun paste|ginger garlic paste,1,false,false
+Sauces & condiments,Pastes,Tomato puree,tomato puree|tamatar puree,1,false,false
+Sauces & condiments,Pastes,Tamarind paste,imli|tamarind|imli paste,2,false,false
+Household essentials,Cleaning,Dishwash liquid,dish soap|vim|dishwash|bartan liquid,1,false,false
+Household essentials,Cleaning,Floor cleaner,floor cleaner|phenyl|lizol,1,false,false
+Household essentials,Cleaning,Detergent powder,detergent|surf|washing powder,1,false,false
+Household essentials,Cleaning,Toilet cleaner,toilet cleaner|harpic,1,false,false
+Household essentials,Paper & disposables,Kitchen towel,kitchen towel|paper towel|tissue roll,1,false,false
+Household essentials,Paper & disposables,Paper napkins,napkins|paper napkins|tissue,1,false,false
+Household essentials,Paper & disposables,Garbage bags,garbage bags|dustbin bags|kachra bag,1,false,false
+Household essentials,Paper & disposables,Aluminium foil,foil|aluminium foil|silver foil,1,false,false
+Household essentials,Paper & disposables,Disposable plates,paper plates|disposable plates,1,false,false
+Household essentials,Paper & disposables,Disposable cups,paper cups|disposable cups,1,false,false
+Household essentials,Kitchen sundries,Matchbox,matchbox|maachis,1,false,false
+Household essentials,Kitchen sundries,Candles,candles|mombatti|birthday candles,1,false,false
+Household essentials,Kitchen sundries,Scrub pad,scrub pad|scrubber|jhaadu pad,1,false,false
+Household essentials,Batteries & light,AA batteries,batteries|aa battery|cell,2,false,false
+Household essentials,Batteries & light,LED bulb,bulb|led bulb|light bulb,3,false,false
+Personal care,Hair care,Shampoo,shampoo,1,false,false
+Personal care,Hair care,Hair oil,hair oil|tel|coconut oil hair,1,false,false
+Personal care,Hair care,Conditioner,conditioner,2,false,false
+Personal care,Bath & body,Bathing soap,soap|sabun|bathing bar,1,false,false
+Personal care,Bath & body,Body wash,body wash|shower gel,2,false,false
+Personal care,Bath & body,Body lotion,lotion|body lotion|moisturiser,2,false,false
+Personal care,Oral care,Toothpaste,toothpaste|manjan|colgate,1,false,false
+Personal care,Oral care,Toothbrush,toothbrush|brush,1,false,false
+Personal care,Shaving & grooming,Razor,razor|shaving razor|blade,2,false,false
+Personal care,Shaving & grooming,Shaving cream,shaving cream|shaving foam,2,false,false
+Personal care,Deodorant,Deodorant spray,deodorant|deo|body spray,1,false,false
+Personal care,Feminine hygiene,Sanitary pads,sanitary pads|pads|whisper|stayfree,2,true,false
+Personal care,Feminine hygiene,Menstrual cup,menstrual cup,3,true,false
+Beauty & cosmetics,Face care,Face wash,face wash|facewash,2,false,false
+Beauty & cosmetics,Face care,Sunscreen,sunscreen|sunblock|spf cream,3,false,false
+Beauty & cosmetics,Face care,Face serum,serum|face serum,3,false,false
+Beauty & cosmetics,Makeup,Lipstick,lipstick,3,false,false
+Beauty & cosmetics,Makeup,Kajal,kajal|kohl|eyeliner,2,false,false
+Beauty & cosmetics,Makeup,Nail polish,nail polish|nail paint,2,false,false
+Pharmacy & wellness,Pain & fever,Paracetamol,paracetamol|dolo|crocin|bukhar ki dawa,2,true,false
+Pharmacy & wellness,Digestive,Antacid,antacid|eno|digene|gas ki dawa,2,true,false
+Pharmacy & wellness,Digestive,ORS sachets,ors|electrolyte|electral,2,true,false
+Pharmacy & wellness,First aid,Bandages,bandaid|bandage|band aid,1,true,false
+Pharmacy & wellness,First aid,Antiseptic liquid,dettol|savlon|antiseptic,1,true,false
+Pharmacy & wellness,Sexual wellness,Condoms,condoms|nirodh,3,true,false
+Pharmacy & wellness,Sexual wellness,Pregnancy test kit,pregnancy test|prega news,3,true,false
+Baby care,Baby food,Infant formula,formula|baby milk powder|lactogen,3,true,false
+Baby care,Baby food,Baby cereal,cerelac|baby cereal,2,true,false
+Baby care,Diapering,Diapers,diapers|pampers|nappy,2,false,false
+Baby care,Diapering,Baby wipes,baby wipes|wet wipes,1,false,false
+Baby care,Baby bath,Baby soap,baby soap|johnson soap,2,false,false
+Pet care,Dog,Dog food,dog food|pedigree|kutte ka khana,2,false,false
+Pet care,Dog,Dog treats,dog treats|dog biscuits,2,false,false
+Pet care,Cat,Cat food,cat food|whiskas,2,false,false
+Pet care,Pet accessories,Pet shampoo,pet shampoo|dog shampoo,3,false,false
+Electronics accessories,Charging,Phone charger,charger|mobile charger|adapter,4,false,false
+Electronics accessories,Charging,USB cable,usb cable|charging cable|data cable,3,false,false
+Electronics accessories,Charging,Power bank,power bank,5,false,false
+Electronics accessories,Audio,Earphones,earphones|headphones|earbuds,4,false,false
+Electronics accessories,Storage,Memory card,memory card|sd card,4,false,false
+Pop culture & fandom,Action figures & collectibles,Superhero action figure,spiderman figure|spider man toy|batman figure|iron man figure|avengers figure|marvel figure|dc figure|superhero toy,3,false,false
+Pop culture & fandom,Action figures & collectibles,Anime figure,anime figurine|manga figure|naruto figure|one piece figure|demon slayer figure|jujutsu kaisen figure,3,false,false
+Pop culture & fandom,Action figures & collectibles,Collectible mini figure,funko pop|bobblehead|pop figure|desk figurine|mini collectible,2,false,false
+Pop culture & fandom,Action figures & collectibles,Die-cast vehicle replica,hot wheels|matchbox car|batmobile toy|die cast car|marvel car replica,2,false,false
+Pop culture & fandom,Action figures & collectibles,Building block set,lego set|building blocks|brick set|marvel lego|star wars lego,4,false,false
+Pop culture & fandom,Apparel & accessories,Superhero graphic t-shirt,spiderman tshirt|marvel tshirt|batman tshirt|superhero tee|anime tshirt|comic tshirt,2,false,false
+Pop culture & fandom,Apparel & accessories,Fandom cap,marvel cap|superhero cap|anime cap|graphic cap,2,false,false
+Pop culture & fandom,Apparel & accessories,Character backpack,spiderman bag|superhero backpack|anime backpack|marvel bag,3,false,false
+Pop culture & fandom,Apparel & accessories,Fandom phone case,marvel phone case|superhero phone cover|anime phone case,2,false,false
+Pop culture & fandom,Apparel & accessories,Character wristband or pin set,superhero wristband|fandom pin badge|anime pin set|marvel badge,1,false,false
+Pop culture & fandom,Posters & stationery,Character poster,spiderman poster|marvel poster|anime poster|superhero wall poster|star wars poster,1,false,false
+Pop culture & fandom,Posters & stationery,Character notebook,marvel notebook|superhero diary|anime notebook,1,false,false
+Pop culture & fandom,Posters & stationery,Fandom sticker pack,marvel stickers|superhero sticker sheet|anime sticker pack,1,false,false
+Pop culture & fandom,Posters & stationery,Character mug,marvel mug|superhero mug|anime coffee mug,2,false,false
+Electronics accessories,Computers & laptops,Laptop,notebook computer|pc|computer,5,false,false
+Electronics accessories,Computers & laptops,Wireless mouse,computer mouse|mouse,2,false,false
+Electronics accessories,Computers & laptops,Wireless keyboard,computer keyboard|keyboard,3,false,false
+Electronics accessories,Computers & laptops,Computer monitor,pc monitor|led monitor|display,5,false,false
+Electronics accessories,Computers & laptops,Webcam,web camera|pc camera,3,false,false
+Electronics accessories,Computers & laptops,Laptop stand,notebook stand|laptop riser,2,false,false
+Electronics accessories,Computers & laptops,External hard drive,external hdd|portable hard disk|external ssd,4,false,false
+Electronics accessories,Computer peripherals,USB hub,usb splitter|multiport hub,2,false,false
+Electronics accessories,Computer peripherals,HDMI cable,hdmi wire|display cable,1,false,false
+Electronics accessories,Computer peripherals,Mouse pad,mousepad|desk mat,1,false,false
+Electronics accessories,Computer peripherals,Cable organiser,cable holder|wire organizer,1,false,false
+Electronics accessories,Audio,Bluetooth speaker,wireless speaker|portable speaker,3,false,false
+Electronics accessories,Wearables,Smart watch,smartwatch|fitness band|fitness tracker,4,false,false
+Stationery & office,Writing essentials,Ballpoint pen,pen|ball pen,1,false,false
+Stationery & office,Writing essentials,Gel pen,gel ink pen,1,false,false
+Stationery & office,Writing essentials,Pencil,hb pencil|lead pencil,1,false,false
+Stationery & office,Writing essentials,Eraser,rubber eraser,1,false,false
+Stationery & office,Writing essentials,Sharpener,pencil sharpener,1,false,false
+Stationery & office,Writing essentials,Highlighter,highlighter pen,1,false,false
+Stationery & office,Notebooks & paper,Notebook,exercise book|copy|notepad,1,false,false
+Stationery & office,Notebooks & paper,Diary,planner|journal,2,false,false
+Stationery & office,Notebooks & paper,Sticky notes,post it notes|memo pad,1,false,false
+Stationery & office,Notebooks & paper,A4 paper ream,printer paper|a4 sheets,2,false,false
+Stationery & office,Office & school needs,Stapler,staple gun|office stapler,2,false,false
+Stationery & office,Office & school needs,Glue stick,glue|adhesive stick,1,false,false
+Stationery & office,Office & school needs,Scissors,scissor|cutting scissors,1,false,false
+Stationery & office,Office & school needs,School bag,backpack|school backpack,4,false,false
+Fashion & accessories,Accessories,Sunglasses,shades|sunnies,3,false,false
+Fashion & accessories,Accessories,Wallet,billfold|money clip|card holder,2,false,false
+Fashion & accessories,Accessories,Belt,leather belt|waist belt,2,false,false
+Fashion & accessories,Accessories,Wristwatch,watch|analog watch,4,false,false
+Fashion & accessories,Accessories,Handbag,purse|purse bag|ladies bag,4,false,false
+Fashion & accessories,Innerwear & basics,Men's innerwear,mens underwear|briefs|vest,2,false,false
+Fashion & accessories,Innerwear & basics,Women's innerwear,womens underwear|bra|panty,2,false,false
+Fashion & accessories,Innerwear & basics,Socks,pair of socks|ankle socks,1,false,false
+Fashion & accessories,Innerwear & basics,Handkerchiefs,hanky|hankies,1,false,false
+Fashion & accessories,Jewellery,Fashion earrings,earrings|studs,2,false,false
+Fashion & accessories,Jewellery,Fashion necklace,necklace|chain,2,false,false
+Fashion & accessories,Jewellery,Bangles,bangle set|churiyan,1,false,false
+Fashion & accessories,Men's clothing,Men's t-shirt,mens tshirt|mens t shirt|mens tee|gents tshirt,2,false,false
+Fashion & accessories,Men's clothing,Men's shirt,mens shirt|formal shirt|casual shirt|gents shirt,3,false,false
+Fashion & accessories,Men's clothing,Jeans,denim jeans|denims|jean pant,4,false,false
+Fashion & accessories,Men's clothing,Men's trousers,formal pants|trousers|mens pants|chinos,3,false,false
+Fashion & accessories,Men's clothing,Kurta,mens kurta|kurta pyjama|ethnic kurta,3,false,false
+Fashion & accessories,Men's clothing,Men's shorts,mens shorts|bermuda shorts,2,false,false
+Fashion & accessories,Men's clothing,Men's track pants,track pants|joggers|lower,2,false,false
+Fashion & accessories,Men's clothing,Men's sweatshirt,hoodie|mens hoodie|sweatshirt,3,false,false
+Fashion & accessories,Men's clothing,Men's nightwear,mens pyjama|night suit men|lounge pants,2,false,false
+Fashion & accessories,Women's clothing,Women's top,ladies top|womens top|casual top,2,false,false
+Fashion & accessories,Women's clothing,Kurti,womens kurti|ladies kurti|ethnic kurti,3,false,false
+Fashion & accessories,Women's clothing,Leggings,ladies leggings|jeggings|churidar leggings,2,false,false
+Fashion & accessories,Women's clothing,Saree,sari|ladies saree|silk saree,4,false,false
+Fashion & accessories,Women's clothing,Salwar suit,salwar kameez|suit set|ladies suit,4,false,false
+Fashion & accessories,Women's clothing,Women's jeans,ladies jeans|womens denim,4,false,false
+Fashion & accessories,Women's clothing,Women's dress,ladies dress|one piece dress|frock,3,false,false
+Fashion & accessories,Women's clothing,Dupatta,chunni|stole|ladies scarf,1,false,false
+Fashion & accessories,Women's clothing,Women's nightwear,ladies night suit|womens pyjama|nighty,2,false,false
+Household essentials,Kitchenware & crockery,Dinner plates,plates|thali|dinner set,2,false,false
+Household essentials,Kitchenware & crockery,Serving bowls,bowls|katori|serving bowl,2,false,false
+Household essentials,Kitchenware & crockery,Drinking glasses,glass set|water glass|tumbler,2,false,false
+Household essentials,Kitchenware & crockery,Coffee mug,tea mug|ceramic mug|chai mug,1,false,false
+Household essentials,Kitchenware & crockery,Cutlery set,spoons|forks|spoon set|chammach,2,false,false
+Household essentials,Kitchenware & crockery,Casserole,hot pot|roti box|casserole dish,3,false,false
+Household essentials,Kitchenware & crockery,Storage containers,airtight containers|dabba|kitchen containers,2,false,false
+Household essentials,Kitchenware & crockery,Pressure cooker,cooker|prestige cooker|steel cooker,4,false,false
+Household essentials,Kitchenware & crockery,Tawa,roti tawa|griddle|dosa tawa,3,false,false
+Household essentials,Kitchenware & crockery,Kadhai,wok|frying kadhai|deep pan,3,false,false
+Household essentials,Kitchenware & crockery,Frying pan,fry pan|non stick pan|skillet,3,false,false
+Household essentials,Kitchenware & crockery,Chopping board,cutting board|vegetable board,1,false,false
+Stationery & office,Books & reading,Textbook,college book|school textbook|course book|academic book,3,false,false
+Stationery & office,Books & reading,Competitive exam guide,exam guide|entrance exam book|preparation book,3,false,false
+Stationery & office,Books & reading,Novel,fiction book|story book|paperback novel,2,false,false
+Stationery & office,Books & reading,Children's storybook,kids book|picture book|childrens book,1,false,false
+Stationery & office,Books & reading,Colouring book,coloring book|activity book,1,false,false
+Stationery & office,Books & reading,Magazine,periodical|monthly magazine,1,false,false
+Automotive,Car electronics,Car charger,car mobile charger|car usb charger|car adapter,2,false,false
+Automotive,Car electronics,Car phone mount,car mobile holder|dashboard phone holder|car phone stand,2,false,false
+Automotive,Car electronics,Car vacuum cleaner,car vacuum|portable car cleaner,4,false,false
+Automotive,Car electronics,Tyre inflator,air pump car|tyre air pump|car inflator,4,false,false
+Automotive,Car care,Car air freshener,car perfume|car freshener|dashboard freshener,1,false,false
+Automotive,Car care,Microfibre cloth,car cleaning cloth|microfiber towel|duster cloth,1,false,false
+Automotive,Car care,Car shampoo,car wash soap|car cleaning liquid,2,false,false
+Automotive,Car care,Windshield washer fluid,windshield fluid|wiper fluid|screen wash,2,false,false
+Automotive,Car interior,Car floor mats,car mats|floor mats car|rubber car mat,3,false,false
+Automotive,Car interior,Car seat cover,seat covers car|car seat covers,4,false,false
+Automotive,Car interior,Car body cover,car cover|vehicle cover,3,false,false

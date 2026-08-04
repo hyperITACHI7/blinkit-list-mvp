@@ -1,0 +1,47 @@
+input_text,input_class,gold_kind,gold_leaf_id,accept_also,method,note
+doodh,hinglish,in_taxonomy,55,56,transliteration,
+chawal,hinglish,in_taxonomy,6,7,transliteration,
+namak,hinglish,in_taxonomy,33,,transliteration,
+cheeni,hinglish,in_taxonomy,34,,transliteration,
+anda,hinglish,in_taxonomy,63,,transliteration,
+ande,hinglish,in_taxonomy,63,,transliteration,plural
+aloo,hinglish,in_taxonomy,42,,transliteration,
+pyaaz,hinglish,in_taxonomy,40,,transliteration,
+tamatar,hinglish,in_taxonomy,41,,transliteration,
+dahi,hinglish,in_taxonomy,57,,transliteration,
+makhan,hinglish,in_taxonomy,60,,transliteration,
+lehsun,hinglish,in_taxonomy,46,,transliteration,
+adrak,hinglish,in_taxonomy,45,,transliteration,
+nimbu,hinglish,in_taxonomy,50,,transliteration,
+kela,hinglish,in_taxonomy,51,,transliteration,
+seb,hinglish,in_taxonomy,52,,transliteration,
+palak,hinglish,in_taxonomy,49,,transliteration,
+gobhi,hinglish,in_taxonomy,48,,transliteration,
+hari mirch,hinglish,in_taxonomy,44,,transliteration,
+dhaniya,hinglish,in_taxonomy,43,,transliteration,
+chai patti,hinglish,in_taxonomy,90,,transliteration,
+sabun,hinglish,in_taxonomy,128,,transliteration,
+sarson ka tel,hinglish,in_taxonomy,18,,transliteration,
+kapde dhone ka powder,hinglish,in_taxonomy,112,,transliteration,descriptive phrase not a noun
+sabzi,hinglish,out_of_taxonomy,,,transliteration,"generic 'vegetables' — no leaf"
+maggi,branded,in_taxonomy,95,96,brand,brand standing in for the category
+tooth paste,noisy,in_taxonomy,131,,spacing,
+toothpast,noisy,in_taxonomy,131,,typo,deletion
+shampo,noisy,in_taxonomy,125,,typo,deletion
+detergant powder,noisy,in_taxonomy,112,,typo,substitution
+dish wash liquid,noisy,in_taxonomy,110,,spacing,
+corn flakes,noisy,in_taxonomy,66,,spacing,
+butter milk,noisy,in_taxonomy,59,,spacing,
+green tee,noisy,in_taxonomy,91,,typo,homophone
+tomatoe ketchup,noisy,in_taxonomy,102,,typo,insertion
+sanitry pads,noisy,in_taxonomy,136,,typo,"SENSITIVE leaf — must still resolve; sensitivity gates suggestion, not lookup"
+paracetmol,noisy,in_taxonomy,144,,typo,SENSITIVE leaf
+basmathi rice,noisy,in_taxonomy,6,,typo,insertion
+moong daal,noisy,in_taxonomy,11,,typo,common alternate spelling
+toor daal,noisy,in_taxonomy,10,,typo,common alternate spelling
+chesse slices,noisy,in_taxonomy,61,,typo,transposition
+penut butter,noisy,in_taxonomy,68,,typo,deletion
+potatoe chips,noisy,in_taxonomy,75,,typo,insertion
+atta whole wheat,noisy,in_taxonomy,1,,word_order,
+garbage bag,noisy,in_taxonomy,116,,typo,singular
+aluminium foil paper,noisy,in_taxonomy,117,,word_order,trailing head noun

@@ -1,0 +1,21 @@
+# Secrets — never commit. The app reads these from the environment in
+# deployment and from the parent project's .env locally.
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Local tooling / scratch
+.claude-crawl/
+.pytest_cache/
+*.log
+
+# OS
+Thumbs.db
+.DS_Store

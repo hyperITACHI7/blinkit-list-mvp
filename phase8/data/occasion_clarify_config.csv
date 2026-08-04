@@ -1,0 +1,20 @@
+# Phase 8 — which occasions ask clarifying questions before generating a
+# list, and what quantity unit they scale by (if any). Authored only for
+# the 8 event/situation occasions that are currently servable (see
+# vault/08-taxonomy.md) -- every dish occasion is untouched, both new
+# occasion columns default FALSE, which IS today's existing, tested,
+# instant behavior.
+#
+# "gift for a X fan" and "office wear essentials" ask budget but skip the
+# quantity question -- a gift is inherently single-recipient, and personal
+# accessories (wallet/belt/wristwatch) aren't a per-head consumable the way
+# party food or classroom supplies are.
+occasion,ask_budget,ask_quantity,quantity_unit_label
+birthday party,true,true,guests
+weekly groceries,true,true,people in the household
+pc setup,true,true,workstations
+school stationery,true,true,students
+office supplies,true,true,people
+gift for a marvel fan,true,false,
+gift for an anime fan,true,false,
+office wear essentials,true,false,

@@ -1,0 +1,34 @@
+input_text,input_class,gold_kind,gold_occasion_phrase,note
+bday party,alias,in_taxonomy,birthday party,common abbreviation not in phrase column
+chana masala,alias,in_taxonomy,chole,recipe synonym for chole
+kids birthday,alias,in_taxonomy,birthday party,variant phrasing for birthday party
+rajma chawal,alias,in_taxonomy,rajma,dish-plus-side phrasing
+instant noodles,alias,in_taxonomy,maggi,brand-generic for maggi noodles
+weekly shop,alias,in_taxonomy,weekly groceries,shopping phrasing
+spinach paneer,alias,in_taxonomy,palak paneer,english name for palak paneer
+paneer butter masala,alias,in_taxonomy,shahi paneer,restaurant name variant
+rainy day,alias,in_taxonomy,monsoon evening,weather phrasing for monsoon snacks
+late night snack,alias,in_taxonomy,midnight cravings,colloquial for midnight cravings
+rajma,exact,in_taxonomy,rajma,exact phrase match
+birthday party,exact,in_taxonomy,birthday party,exact phrase match
+masala chai,exact,in_taxonomy,masala chai,exact phrase match
+chole,exact,in_taxonomy,chole,exact phrase match
+poha,exact,in_taxonomy,poha,exact phrase match
+house party,unservable,in_taxonomy,house party,exists but below core-recall bar
+holi,unservable,in_taxonomy,holi,exists but unservable
+someone unwell,unservable,in_taxonomy,someone unwell,sensitive occasion exists
+matar paneer,no_occasion,out_of_taxonomy,,peas paneer — not in catalogue; was wrongly mapped to palak paneer
+kadhai paneer,no_occasion,out_of_taxonomy,,distinct dish — was wrongly mapped to shahi paneer
+biryani rice,no_occasion,out_of_taxonomy,,side dish — was wrongly mapped to jeera rice
+khichdi,no_occasion,out_of_taxonomy,,common home dish with no occasion row
+idli,no_occasion,out_of_taxonomy,,south Indian breakfast not in catalogue
+dosa,no_occasion,out_of_taxonomy,,south Indian breakfast not in catalogue
+biryani,no_occasion,out_of_taxonomy,,major dish with no occasion row
+butter chicken,no_occasion,out_of_taxonomy,,popular dish not in occasion table
+samosa,no_occasion,out_of_taxonomy,,snack not modelled as an occasion
+paneer tikka,no_occasion,out_of_taxonomy,,restaurant dish not in table
+workstation setup,no_occasion,out_of_taxonomy,,non-food domain — honest miss
+office desk setup,no_occasion,out_of_taxonomy,,non-food domain — honest miss
+deep sea fishing,no_occasion,out_of_taxonomy,,nonsense occasion — must not guess
+what do i need for khichdi,no_occasion,out_of_taxonomy,,natural chat phrasing for missing dish
+ingredients for idli dosa,no_occasion,out_of_taxonomy,,compound ask for missing dishes

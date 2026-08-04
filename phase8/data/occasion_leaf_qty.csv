@@ -1,0 +1,72 @@
+# Phase 8 — how many quantity-units ONE retail item covers, per
+# (occasion, leaf). Authored, same epistemic status as event_lists.csv
+# itself: a stated estimate a shopper would actually use when planning,
+# not a measured value. coverage=999 means "effectively fixed" -- one pack
+# regardless of the quantity-unit count (e.g. birthday candles scale with
+# the birthday person's age, not the guest count; dishwash liquid and salt
+# last regardless of household size within a week).
+#
+# unit_qty = max(1, ceil(quantity_n / coverage)) -- see
+# phase3/engine.py:build_draft().
+occasion,leaf,coverage
+birthday party,Candles,999
+birthday party,Cola,4
+birthday party,Disposable cups,8
+birthday party,Disposable plates,8
+birthday party,Gulab jamun,5
+birthday party,Lemon soda,5
+birthday party,Milk chocolate,6
+birthday party,Mixture namkeen,5
+birthday party,Nachos,6
+birthday party,Packaged water,2
+birthday party,Paper napkins,15
+birthday party,Popcorn,5
+birthday party,Potato chips,4
+birthday party,Wafer chocolate,6
+weekly groceries,Basmati rice,4
+weekly groceries,Bread,3
+weekly groceries,Coriander leaves,5
+weekly groceries,Curd,3
+weekly groceries,Dishwash liquid,999
+weekly groceries,Eggs,2
+weekly groceries,Onion,3
+weekly groceries,Potato,3
+weekly groceries,Salt,999
+weekly groceries,Sugar,4
+weekly groceries,Sunflower oil,4
+weekly groceries,Tea leaves,4
+weekly groceries,Tomato,3
+weekly groceries,Toned milk,2
+weekly groceries,Toor dal,4
+weekly groceries,Whole wheat atta,3
+pc setup,Bluetooth speaker,1
+pc setup,Cable organiser,1
+pc setup,Computer monitor,1
+pc setup,HDMI cable,1
+pc setup,Laptop stand,1
+pc setup,Mouse pad,1
+pc setup,USB hub,1
+pc setup,Webcam,1
+pc setup,Wireless keyboard,1
+pc setup,Wireless mouse,1
+school stationery,Ballpoint pen,1
+school stationery,Diary,1
+school stationery,Eraser,1
+school stationery,Gel pen,1
+school stationery,Glue stick,4
+school stationery,Highlighter,2
+school stationery,Notebook,1
+school stationery,Pencil,1
+school stationery,School bag,1
+school stationery,Scissors,4
+school stationery,Sharpener,2
+school stationery,Sticky notes,4
+office supplies,A4 paper ream,5
+office supplies,Ballpoint pen,1
+office supplies,Glue stick,5
+office supplies,Highlighter,3
+office supplies,Notebook,1
+office supplies,Pencil,1
+office supplies,Scissors,5
+office supplies,Stapler,5
+office supplies,Sticky notes,3
