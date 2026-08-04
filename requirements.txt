@@ -1,5 +1,10 @@
 # Runtime dependencies for the deployed app (phase4/app.py).
 #
+# These are the versions the 196-check suite actually ran against locally,
+# not a guess. The first cut of this file pinned psycopg[binary]==3.2.3,
+# which PyPI no longer serves — `pip install` failed outright, and it would
+# have failed on the deploy host rather than here.
+#
 # Deliberately NOT here: sentence-transformers / torch. Both embedding tiers
 # are disabled on measured evidence (vault/05-decisions.md D3 and D13), and
 # phase4/app.py:embedder() returns None while they are — so the ~90 MB model
@@ -8,8 +13,13 @@
 #
 # The BUILD scripts (build/embed_leaves.py, phase5/measure_*.py) do need it;
 # they run locally against the parent project's venv, never in a deployment.
-flask==3.0.3
-psycopg[binary]==3.2.3
-python-dotenv==1.0.1
-httpx==0.27.2
+flask==3.1.3
+psycopg[binary]==3.3.4
+python-dotenv==1.2.2
+httpx==0.28.1
+
+# Linux-only, so it cannot be installed or exercised on the Windows dev box.
+# The WSGI entry point it serves (wsgi.py) IS tested locally by importing it
+# directly — that covers preflight() and the app object, which is the part
+# that could actually be wrong.
 gunicorn==23.0.0
