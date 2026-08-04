@@ -1,4 +1,4 @@
--- Seed data for a fresh deployment of the MVP.
+﻿-- Seed data for a fresh deployment of the MVP.
 --
 -- Generated with: pg_dump --no-owner --no-privileges -n mvp
 -- Contains ONLY the `mvp` schema. The parent project's mined corpus
@@ -27,7 +27,9 @@ CREATE EXTENSION IF NOT EXISTS pg_trgm;
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
-SET transaction_timeout = 0;
+-- NOTE: pg_dump 18 emits "SET transaction_timeout = 0;" here. That GUC
+-- only exists in Postgres 17+, and this file is meant to load into any
+-- server from 13 up, so it is stripped. It is a safety timeout, not data.
 SET client_encoding = 'UTF8';
 SET standard_conforming_strings = on;
 SELECT pg_catalog.set_config('search_path', '', false);
