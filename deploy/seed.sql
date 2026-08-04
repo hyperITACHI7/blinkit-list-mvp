@@ -42,7 +42,11 @@ SET row_security = off;
 -- Name: mvp; Type: SCHEMA; Schema: -; Owner: -
 --
 
-CREATE SCHEMA mvp;
+-- IF NOT EXISTS so this can load into a database that is already in use.
+-- Everything this app owns is namespaced here; nothing outside mvp is
+-- touched. To RE-seed, run DROP SCHEMA mvp CASCADE; first -- the table
+-- creates below are not idempotent and will collide with a seeded schema.
+CREATE SCHEMA IF NOT EXISTS mvp;
 
 
 SET default_table_access_method = heap;

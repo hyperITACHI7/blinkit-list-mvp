@@ -13,16 +13,41 @@ templates. That is a designed fallback, not a degraded mode nobody tested
 ## Render
 
 `render.yaml` in the repo root is a blueprint: **New → Blueprint**, point it
-at the repo. It creates the web service and a free Postgres, wires
-`DATABASE_URL` automatically, and prompts once for `GROQ_API_KEY`.
+at the repo. It creates the web service and prompts once each for
+`DATABASE_URL` and `GROQ_API_KEY`.
 
-Then seed the database **once**:
+⚠️ **The blueprint deliberately does NOT create a database.** Render allows
+one free Postgres per account; declaring another fails the whole blueprint
+with *"cannot have more than one active free tier database"* and cancels the
+web service with it.
+
+It does not need its own. Everything this app owns is namespaced into a
+schema called `mvp` (`build/config.py:SCHEMA`; `get_conn()` pins
+`search_path` to `mvp, public`), so it **coexists** with whatever else is in
+a database instead of competing for it. That is the same arrangement it uses
+locally, where it shares the parent project's container and stands up no
+infrastructure of its own.
+
+So point `DATABASE_URL` at any Postgres you already have — an existing free
+Render database is fine, and its existing schemas are untouched. Use the
+**Internal** connection string when the database is on Render, the External
+one otherwise.
+
+Then seed it **once**:
 
 ```bash
-psql "$DATABASE_URL" -f deploy/seed.sql
+psql "<External Database URL>" -f deploy/seed.sql
 ```
 
 `preflight()` creates the tables on boot, but not the *data* — see below.
+
+To **re-seed**, drop the schema first. The table creates in the dump are not
+idempotent and will collide with an already-seeded schema:
+
+```bash
+psql "$DATABASE_URL" -c 'DROP SCHEMA mvp CASCADE;'
+psql "$DATABASE_URL" -f deploy/seed.sql
+```
 
 ## Why the data is a dump and not a build step
 
