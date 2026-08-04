@@ -643,6 +643,20 @@ body {
   font-size: var(--t-xs); font-weight: 700; color: var(--ink-soft);
   padding: 7px var(--sp-2) 4px;
 }
+/* Phase 12 need-group heading, inside the rows rather than above them.
+   Quieter than .pick-title (which names the whole proposal) so the hierarchy
+   reads title > group > row. `sticky` keeps the current group visible while
+   scrolling a long plan, which is the only reason the headings earn their
+   space at all. */
+.pick-group {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--card, #fff);
+  font-size: var(--t-xs); font-weight: 600; color: var(--ink-soft);
+  padding: 6px var(--sp-2) 2px;
+  text-transform: lowercase;
+}
+.pick-group:first-child { padding-top: 2px; }
+
 /* Caps the list so a 30-item category can't push the composer off-screen;
    below that it simply grows to fit and never scrolls. */
 .pick-rows { max-height: 246px; overflow-y: auto; }

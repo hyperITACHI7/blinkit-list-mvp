@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 
-VALID_KINDS = ("occasion", "live_fallback", "category")
+VALID_KINDS = ("occasion", "live_fallback", "category", "need_plan")
 
 
 def _item(leaf_id: int, leaf_name: str, **extra) -> dict:
@@ -40,9 +40,15 @@ def store(conn, user_id: str, kind: str, items: list[dict],
         if lid is None or lid in seen:
             continue
         seen.add(lid)
+        # `need` and `priority` carry the Phase 12 need-group an item came
+        # from, so the picker can show one tick list under several headings
+        # instead of a flat wall. Both are optional and every earlier kind
+        # simply omits them, which is why this stayed an allow-list rather
+        # than becoming a passthrough: an unknown key is still dropped.
         clean.append(_item(lid, i.get("leaf_name") or "",
                            **{k: v for k, v in i.items()
-                              if k in ("l1", "l2", "unit_qty")}))
+                              if k in ("l1", "l2", "unit_qty",
+                                       "need", "priority")}))
     if not clean:
         clear(conn, user_id)
         return []

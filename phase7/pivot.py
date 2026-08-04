@@ -246,7 +246,8 @@ def _seeded_evergreen_pick(conn, user_id: str) -> PivotChoice | None:
     return PivotChoice(leaf_id, leaf_name, l1, l2, "seeded_evergreen")
 
 
-def pick_pivot(conn, user_id: str, text: str = "") -> PivotChoice | None:
+def pick_pivot(conn, user_id: str, text: str = "",
+               allow_blind: bool = True) -> PivotChoice | None:
     """Deterministic 'what to pitch right now'. No model involved.
 
     Priority: understanding what was actually typed always outranks a
@@ -254,7 +255,29 @@ def pick_pivot(conn, user_id: str, text: str = "") -> PivotChoice | None:
     signal the assistant should react to specifically; (2) a real
     word from the message that resolves through the taxonomy beats picking
     blind; (3) occasion-gap scoring for a persona with ownership history;
-    (4) a seeded fallback for a persona with no signal at all."""
+    (4) a seeded fallback for a persona with no signal at all.
+
+    `allow_blind=False` stops after (2) — the two tiers that are DERIVED FROM
+    THE MESSAGE — and returns None instead of falling through to (3) or (4).
+
+    Phase 12 calls it that way, and this is the fix for the complaint that the
+    assistant answers anything with a product pitch. Tiers 3 and 4 are blind
+    by construction: `_catalog_gap_pick` ranks by occasion strength and
+    novelty, `_seeded_evergreen_pick` picks from five hardcoded L1s on a
+    per-user seed. Neither has ever read the message, so for any topic tier 2
+    misses — which is most topics, since it needs a literal word match against
+    authored synonyms — the pitch was unrelated to what was said. That is the
+    ball-pen behaviour, and it was structural rather than a tuning problem.
+
+    Chat now routes past those two into phase12/associate.py, which derives
+    the association from the topic and grounds it in the catalogue before
+    anything is pitched. Both functions are kept: they are still correct as
+    what they are (a novelty-ranked suggestion and a stable rotation), they
+    are still exercised by phase7/verify_phase7.py, and `_catalog_gap_pick`
+    remains the right mechanism for a NEW-CATEGORY nudge in the list flow —
+    which is the project's actual problem statement. What changed is only
+    that neither is allowed to answer an off-topic question any more.
+    """
     mismatch = detect_greeting_mismatch(text)
     if mismatch:
         said, actual = mismatch
@@ -269,6 +292,9 @@ def pick_pivot(conn, user_id: str, text: str = "") -> PivotChoice | None:
     topic = _topic_pick(conn, text)
     if topic:
         return topic
+
+    if not allow_blind:
+        return None
 
     owned = engine.user_history(conn, user_id) | set(cartlib.list_leaf_ids(conn, user_id))
     if owned:

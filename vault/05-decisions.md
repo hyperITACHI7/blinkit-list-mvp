@@ -552,3 +552,159 @@ applying and every unqualified table name fails to resolve. Locally the two
 forms are indistinguishable, so this would only ever have shown up in
 production. Removing the `options=` argument means switching to a direct,
 non-pooled host.
+
+---
+
+## D20 · Needs are the bridge between language and products
+
+**The problem.** Everything up to Phase 11 went `QUERY -> PRODUCT`.
+`resolve()` asks "which leaf is this string?" — exactly right for `atta`,
+and unanswerable for *"I'm hosting fifteen people tonight"*, which names no
+product at all. The resolver correctly failed, and the shopper got an honest
+refusal to a question that was perfectly answerable. Situational, problem-
+shaped and occasion-shaped messages were the largest class of thing the app
+could not do.
+
+**The fix is one new stage, not a new application.**
+
+```
+QUERY -> NEEDS -> SEARCH CONCEPTS -> retrieval -> PRODUCTS
+```
+
+`phase12/needs.py` turns a situation into ranked need groups, each with a few
+searchable product types. `phase12/retrieve.py` grounds every concept in the
+real taxonomy. Nothing the model names can reach a screen without surviving
+that join — [[#D1]]'s boundary, moved one stage earlier.
+
+**Why it is not a lookup table.** A dict from situation to item list is the
+obvious implementation and it is the thing this phase exists to avoid: there
+is no finite set of situations, and such a table behaves exactly like the old
+system for every situation not in it. The prompt carries **three** worked
+examples, chosen to be structurally different (an occasion, a problem, a
+recipe), and none of them appears in the evaluation set. What generalises is
+the shape, not the contents.
+
+**Diversity is structural, not a reranker.** Retrieval is partitioned by need
+group *before* any truncation, each group keeps at most
+`RETRIEVE_PER_GROUP`, and a leaf claimed by a higher-priority group cannot be
+claimed again. The "eight soft drinks for a road trip" failure cannot occur,
+because there is never one flat ranking to truncate.
+
+**Ingestion changed too.** `leaf_enrichment` holds inferred search
+metadata — generic type, aliases, functional needs, problems solved, contexts
+— derived once by `phase12/enrich_leaves.py`, never at request time. It is a
+**separate table on purpose**: `leaf` holds facts that phases 2-11 read as
+ground truth, and this is model-written and wrong sometimes. The table has no
+column for compatibility, ingredients, size or dietary information, so a
+factual claim has nowhere to land even if a prompt drifts ([[#D6]]'s
+provenance discipline, enforced by schema rather than by instruction).
+
+⚠️ **Drop `leaf_enrichment` and the app still works.** Retrieval loses its
+inferred tiers and the authored ones carry the query. `verify_phase12.py`
+asserts this by actually emptying the table mid-run.
+
+**The embedding tier is still off, and this is why it can be.** §33 of the
+brief asks whether the embedding model is adequate. It was measured twice and
+disabled twice ([[#D3]], [[#D13]]) with wrong matches scoring *higher* than
+right ones. What was actually missing was never a better vector space but a
+richer **document** to match against — before this phase nothing indexed `l2`,
+and nothing indexed what a product is *for*. The lexical tiers now read that
+document, which is also what keeps `torch` out of the deployment ([[#D19]]).
+
+The trigram floor was set from measurement, not taste: known-bad pairs scored
+0.00–0.45, known-good typos 0.64–0.85, and the floor sits in the gap at 0.55.
+That clean separation is precisely what the embedding tier never had.
+
+**The ball-pen fallback is gone.** `pick_pivot()`'s last two tiers
+(`_catalog_gap_pick`, `_seeded_evergreen_pick`) are *blind* — neither has ever
+read the message — so for any topic the word-match tier missed, the pitch was
+unrelated to what was said. `chat.py` now calls `pick_pivot(...,
+allow_blind=False)` and routes past them into `phase12/associate.py`, which
+derives the theme from the message, searches the real catalogue, and pitches
+only when **both** a relevance gate and a retrieval floor pass. Returning
+nothing is a normal outcome.
+
+Both functions are kept: `_catalog_gap_pick` is still the right mechanism for
+a new-category nudge in the *list* flow, which is this project's actual
+problem statement. What changed is only that neither may answer an off-topic
+question.
+
+⚠️ **`_topic_pick` must run AFTER the association layer, not before.** It
+matches a single word against authored synonyms, and on a real message that
+is a hijack: *"my phone keeps dying while I'm travelling"* matched the word
+"phone" and pitched a **Fandom phone case**. The message is a charging
+problem; the word match found a novelty item. It survives only as the
+no-model degradation path.
+
+⚠️ **Relevance score is not the router; `is_situation` is.** *"my car smells
+weird"* and *"when is the new Spider-Man movie"* both score ~0.65 — both have
+a real product link. But the first is the shopper's own problem and deserves
+the need engine, while the second is a question about the world where a
+themed pitch is the only right answer. No threshold separates them; asking
+*whose* situation it is does.
+
+**One thing the no-digit guard never caught.** Asked to explain quantum
+entanglement, `_phrase_chitchat` explained quantum entanglement — a
+confident, unsourced factual claim shipped by a grocery app. "No action was
+taken" was never the same as "no fact was stated", and most fabrications
+contain no numerals. The refusal is now instructed explicitly *and* the model
+is told what to offer instead.
+
+⚠️ **`chat.py` must pass the UNSTRIPPED message to the need engine, never
+`engine.strip_budget(text)` twice.** `budget.strip_budget()` deletes every
+bare number and the literal word "for" — correct for its actual job
+(isolating an occasion NAME: `"rajma for 4 people"` → `"rajma"`), wrong for
+`answer_situation()`, which needs "8" in "hosting 8 friends" and "for" in
+"trip for three days" to understand the situation. Found mid-evaluation by
+reading `need_plan_log`: `"I'm going on a trip for three days"` was reaching
+`needs.py` as `"I'm going on a trip three days"` — the answer still worked
+(Groq tolerates missing function words), but silently discarding information
+with no reason to is exactly the kind of bug this project's own logging
+(§27) exists to surface. Fixed by passing `text`, not
+`engine.strip_budget(text)`, as `full_text` in `chat.py`'s `_unknown_thing()`
+call.
+
+⚠️ **A generic word can hijack the OR-fallback FTS pass, and this catalogue
+has hit it once already.** `retrieve._tier_enrich_fts()`'s OR pass exists so
+a whole-sentence concept degrades gracefully (§ above), but `ts_rank_cd` has
+no corpus-wide IDF — only a within-document weighting — so a word that
+merely recurs across many leaves' enrichment text ("food", "home", "daily")
+scores at FULL tier confidence, indistinguishable from a document matching
+every word of the concept. Traced live: the concept `"brain food"` (from
+"I'm studying but mosquitoes are killing me" → useful need "concentrating")
+retrieved Aluminium foil, Chopping board and Serving bowls — every one
+sharing only the word "food". Fixed with `retrieve._OR_STOP`, a domain
+stopword list in the same spirit as `build/resolve.py`'s `GENERIC_TERMS`: not
+a fix for one query, a fact about which words carry zero discriminating
+signal in this specific 264-leaf catalogue. `verify_phase12.py` asserts the
+concrete failure never recurs.
+
+**Two more found by the same method — run the eval, read what it actually
+retrieved, don't trust that it's fine.**
+
+1. **`_tier_taxonomy()` was the one retrieval path that didn't filter
+   `sensitive`.** It reuses `build/resolve.py:resolve()` verbatim, and
+   `resolve()` correctly does NOT filter sensitive — a shopper who *typed*
+   "bandages" meant to. But every concept reaching this module was PROPOSED
+   BY THE MODEL, the same relationship `phase7/live_suggest.py` and
+   `pivot.py`'s `_catalog_gap_pick` have to their inputs, and both of those
+   filter sensitive explicitly. Live trace: *"Going trekking this
+   weekend"* → a "first aid" concept → an exact synonym match on
+   **Bandages** (`sensitive = true`), never typed, never asked for. Fixed by
+   checking `servable AND NOT sensitive` after every `resolve()` call in
+   this module specifically — not in `resolve()` itself, which stays correct
+   for its other, larger set of callers.
+2. **"set" is as domain-generic as "food."** The concept "socket set" (from
+   *"power tools"*, which this catalogue does not stock at all) retrieved
+   **Cutlery set** and **Building block set** — sharing only the packaging
+   word "set." Added `set/kit/pack/combo/pair` to `_OR_STOP` alongside
+   `food/home/daily/...`.
+
+Neither was caught by the eval's automated `grounded` check alone for #2
+(hijacked-but-servable items pass that check by construction) — #2 was
+caught by eyeballing the actual served names against what the query asked
+for. §4 of the task brief calls this out directly: precision floors and
+automated checks catch what they're built to catch; reading real output is
+what catches the rest.
+
+See [[03-interfaces#Phase 12]] and [[04-numbers#Phase 12]].

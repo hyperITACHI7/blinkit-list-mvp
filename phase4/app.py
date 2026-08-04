@@ -30,7 +30,7 @@ import random
 import sys
 from pathlib import Path
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, abort, jsonify, request, send_from_directory
 
 HERE = Path(__file__).resolve().parent
 MVP = HERE.parent
@@ -505,6 +505,49 @@ def api_proposal_get():
     with get_conn() as conn:
         return jsonify({"proposal": proposallib.get(
             conn, request.args.get("user_id", "u_weekly"))})
+
+
+@app.get("/api/debug/need-plan")
+def api_debug_need_plan():
+    """§27 — the pipeline trace for a turn, as JSON.
+
+    Reads need_plan_log, which records every stage: the query, what the model
+    understood, the need groups and their concepts, every retrieval attempt
+    with its scores and matching tier, and what finally survived. Without it,
+    "the assistant gave a bad answer" is one symptom with seven possible
+    causes (bad expansion, weak enrichment, wrong floor, category filter,
+    missing context, bad ranking, a fallback overriding a good result), and
+    telling them apart means guessing.
+
+    DEVELOPMENT ONLY, and gated on it. `DEBUG_ROUTES=1` must be set in the
+    environment; the deployed service does not set it, so this returns 404
+    there. Internal reasoning is not something a shopper is shown (§4), and
+    the log holds raw model output.
+    """
+    if p1config.env("DEBUG_ROUTES") != "1":
+        abort(404)
+    user_id = request.args.get("user_id")
+    limit = min(int(request.args.get("limit", 5)), 50)
+    with get_conn() as conn:
+        if user_id:
+            rows = conn.execute(
+                "SELECT plan_id, query, intent_type, plan_source, context, "
+                "commerce_relevance, need_groups, retrieval, final_leaf_ids, "
+                "outcome, ms, created_at FROM need_plan_log "
+                "WHERE user_id = %s ORDER BY plan_id DESC LIMIT %s",
+                (user_id, limit)).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT plan_id, query, intent_type, plan_source, context, "
+                "commerce_relevance, need_groups, retrieval, final_leaf_ids, "
+                "outcome, ms, created_at FROM need_plan_log "
+                "ORDER BY plan_id DESC LIMIT %s", (limit,)).fetchall()
+    cols = ("plan_id", "query", "intent_type", "plan_source", "context",
+            "commerce_relevance", "need_groups", "retrieval", "final_leaf_ids",
+            "outcome", "ms", "created_at")
+    return jsonify({"plans": [
+        {c: (v.isoformat() if c == "created_at" and v else v)
+         for c, v in zip(cols, r)} for r in rows]})
 
 
 @app.post("/api/proposal/commit")
@@ -1124,6 +1167,14 @@ def preflight() -> bool:
             # Phase 11 adds the pending-proposal table — items offered to
             # the shopper but not yet written to their list.
             conn.execute((MVP / "phase11" / "schema_phase11.sql")
+                         .read_text(encoding="utf-8"))
+            # Phase 12 adds inferred search metadata (leaf_enrichment) and the
+            # need-engine trace log. The TABLE is created here; the ROWS come
+            # from phase12/enrich_leaves.py, a build step — same split as
+            # Phase 10's category_alias. An empty leaf_enrichment is a
+            # supported state: retrieval simply loses its inferred tiers and
+            # falls back to the deterministic ones.
+            conn.execute((MVP / "phase12" / "schema_phase12.sql")
                          .read_text(encoding="utf-8"))
             leaves, = conn.execute("SELECT count(*) FROM leaf").fetchone()
             occ, = conn.execute(

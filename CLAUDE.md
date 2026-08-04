@@ -9,7 +9,7 @@ Quick answers to the three things most often needed:
 - **Interpreter:** `..\Discovery Engine\phase0\.venv\Scripts\python.exe`
   (there is no venv inside `MVP/`).
 - **Run the app:** `preview_start { name: "mvp-phase4" }` → localhost:8700.
-- **Is the vault still true?** `python vault/vault_check.py` — 28 claims
+- **Is the vault still true?** `python vault/vault_check.py` — 33 claims
   asserted against the live database and code.
 
 Do not guess a column name, a function signature, or a measured number.

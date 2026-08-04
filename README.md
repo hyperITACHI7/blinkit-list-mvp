@@ -17,6 +17,11 @@ resolves free text to Level-3 leaf categories, offers occasion lists as a
 tick list you choose from, suggests exactly one adjacent category with a
 stated reason, and builds a cart of concrete products fitted to a budget.
 
+You can also describe a *situation* rather than a product — "my phone keeps
+dying in the car", "hosting fifteen people tonight", "I want to make
+pancakes" — and it works out what you'd need before it goes looking for
+anything to sell you.
+
 ---
 
 ## The one rule worth knowing
@@ -28,7 +33,7 @@ Resolution, ranking, product choice and budget arithmetic are all
 deterministic. Chat replies are composed *from what the code actually did*,
 so the assistant cannot claim it added milk unless a row exists.
 
-See [`vault/05-decisions.md`](vault/05-decisions.md) — 19 decisions, each
+See [`vault/05-decisions.md`](vault/05-decisions.md) — 20 decisions, each
 recording the evidence that produced it.
 
 ## Documentation
@@ -40,7 +45,7 @@ one file per question and self-verifies:
 python vault/vault_check.py
 ```
 
-32 claims asserted against the live database and code — it fails loudly if
+33 claims asserted against the live database and code — it fails loudly if
 the notes and the system disagree.
 
 ## Running it locally
@@ -72,10 +77,10 @@ encrypted; neither is ever committed. See
 
 ## Verification
 
-Twelve suites, 196 checks, all green:
+Thirteen suites, 212 checks, all green:
 
 ```bash
-cd phase4 && python verify_phase4.py     # and phase0..phase11
+cd phase4 && python verify_phase4.py     # and phase0..phase12
 ```
 
 Several assert an **absence** — that the list stays empty until you commit a
@@ -98,4 +103,5 @@ would rot first.
 | `phase9/` | Delivery scheduling, illustrative payment |
 | `phase10/` | Category browsing |
 | `phase11/` | Proposed items (tick list, nothing auto-added) |
+| `phase12/` | The need engine: situation → needs → concepts → products |
 | `vault/` | The documentation, verified against the system |

@@ -52,7 +52,7 @@ When it recognises nothing, it asks the model once and re-validates every
 candidate through the same taxonomy join, then refuses honestly if nothing
 survives. It never answers an unrecognised request with a product pitch.
 
-**Twelve phases, all green:**
+**Thirteen phases, all green:**
 
 | Phase | Folder | What it is | Checks |
 |---|---|---|---|
@@ -67,6 +67,7 @@ survives. It never answers an unrecognised request with a product pitch.
 | 9 | `phase9/` | Real delivery scheduling + illustrative early payment | 8/8 |
 | 10 | `phase10/` | Category browsing, reachable RAG, honest refusal | 11/11 |
 | 11 | `phase11/` | Generated items are proposed as a tick list, never auto-added | 10/10 |
+| 12 | `phase12/` | The need engine: situation → needs → concepts → products | 13/13 |
 
 **Deployed**: `render.yaml` + `deploy/README.md`. Four things had to change
 before it could run anywhere but this laptop — env-var config, a vendored

@@ -290,6 +290,74 @@ old one never did — and run the feature, don't just re-read the module
 
 ---
 
+## G20 · A check that deletes to prove something must ROLL BACK, not restore
+
+`verify_phase12.py` check 12 asserts that dropping `leaf_enrichment` degrades
+retrieval instead of breaking it. The first version copied the table aside,
+deleted it, probed, and re-inserted in a `finally`:
+
+```python
+conn.execute("CREATE TEMP TABLE _p12_bak AS SELECT * FROM leaf_enrichment")
+try:
+    conn.execute("DELETE FROM leaf_enrichment")
+    ...
+finally:
+    conn.execute("INSERT INTO leaf_enrichment SELECT * FROM _p12_bak")
+```
+
+`search_tsv` is `GENERATED ALWAYS`. It cannot be written, so the re-insert
+raised `psycopg.errors.GeneratedAlways`, the `finally` never completed, and
+**the verification suite deleted all 264 rows it was verifying.** They had
+taken ~33 rate-limited Groq calls to build.
+
+Worse, it was silent in the way that costs most: an evaluation run was in
+flight against the same database and simply started scoring against an empty
+table, so its numbers looked plausible and were meaningless.
+
+**A `finally` block is not a transaction.** If a check needs to destroy state
+to prove something, wrap it in one:
+
+```python
+conn.execute("BEGIN")        # get_conn() is autocommit — this is required
+try:
+    conn.execute("DELETE FROM leaf_enrichment")
+    ...
+finally:
+    conn.execute("ROLLBACK")
+```
+
+Now the delete is never durable whatever happens in between, and there is no
+restore path left to get wrong. Related: [[#G21]] — the same `GENERATED
+ALWAYS` column also breaks `INSERT ... SELECT *` anywhere else you try it.
+
+---
+
+## G21 · `CREATE TABLE IF NOT EXISTS` never revises a CHECK constraint
+
+Adding `'need_plan'` to `list_proposal.kind` and `'DERIVED'` to
+`leaf_enrichment.source` both failed the same way: the schema file said the
+new value was allowed, the database rejected it, and nothing indicated the
+two disagreed.
+
+`CREATE TABLE IF NOT EXISTS` skips the **entire statement** when the table
+exists — including every constraint inside it. So the file converges a fresh
+database on what it currently says, and an existing one on what it said the
+first time. The two drift silently, and the symptom appears at runtime as a
+`CheckViolation` naming a value the schema file plainly permits.
+
+Re-assert anything that can change:
+
+```sql
+ALTER TABLE t DROP CONSTRAINT IF EXISTS c;
+ALTER TABLE t ADD CONSTRAINT c CHECK (...);
+```
+
+Dropping and re-adding a CHECK rewrites no data. The same applies to columns
+(`ADD COLUMN IF NOT EXISTS`) and indexes (`CREATE INDEX IF NOT EXISTS`), both
+of which are already used this way — the constraints were the gap.
+
+---
+
 ## G19 · A verify suite can fail on the network, not on the code
 
 `verify_phase1.py` failed mid-sweep with:

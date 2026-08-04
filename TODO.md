@@ -18,6 +18,55 @@ to refresh.
 
 ---
 
+## ✅ Shipped 2026-08-04 — `phase12/` the need engine
+
+**The problem.** Everything through Phase 11 went `QUERY -> PRODUCT`.
+`resolve()` correctly refused *"I'm hosting fifteen people tonight"* — it
+names no product — and the shopper got an honest failure to a question that
+was answerable. Situational requests were the largest class of thing the app
+could not do, and the chitchat fallback for anything else it didn't
+recognise was blind: `_topic_pick` matches one word against authored
+synonyms, and past that `pick_pivot` rotated through a hardcoded pool of
+five L1s regardless of what was said — the "sells a ball pen no matter what
+you type" complaint.
+
+**The fix: one new stage, `QUERY -> NEEDS -> CONCEPTS -> retrieval ->
+PRODUCTS`**, not a rewrite. `needs.py` turns a situation into ranked need
+groups with searchable concepts (one bounded Groq call, three worked
+examples that teach the *shape*, not a lookup table — none of them appear in
+the 55-query eval set). `retrieve.py` grounds every concept in the real
+taxonomy through a five-tier hybrid (exact/synonym/inferred-alias/FTS/
+trigram), never returning a default when nothing clears the floor.
+
+**Ingestion enrichment.** `leaf_enrichment` (new table, separate from
+`leaf` on purpose — D6's provenance split, enforced by schema: it has no
+column that could hold a factual claim) carries inferred search metadata —
+generic type, functional needs, problems solved, contexts — for all 264
+servable leaves, derived once by `enrich_leaves.py`, idempotent by content
+hash.
+
+**The ball-pen fallback is gone.** `pick_pivot(..., allow_blind=False)` is
+the only way `chat.py` calls it now, which stops it reaching the two tiers
+that never read the message. `associate.py` replaces them: derive the topic,
+search the real catalogue, pitch only when both a relevance gate and a
+retrieval floor pass. *"When is the new Spider-Man movie"* now finds actual
+Spider-Man merchandise; *"explain quantum entanglement"* gets nothing sold
+at it.
+
+**A quieter bug the no-digit guard never caught:** asked to explain physics,
+the chitchat model explained physics — a confident, unsourced fact shipped
+by a grocery app. Not a numeral in sight, so the digit rule never saw it.
+Fixed with an explicit refusal instruction.
+
+13 suites, 212 checks, `vault_check` 33/33. 55-query generalisation eval:
+100% zero-default-fallback, 98.2% grounded, 78% all-checks-pass on the 50
+unseen queries. Three real bugs found by reading what the eval actually
+retrieved (not just its pass/fail count) and fixed the same day: a
+sensitive-leaf leak, and two instances of a shared-generic-word hijack
+("food", then "set"). See **D20**, [[04-numbers#Phase 12]].
+
+---
+
 ## ✅ Shipped 2026-08-04 — Phase 12 (whole-hour delivery + deployable)
 
 **Delivery picker finished.** Slots are whole hours (`2 PM`, not `6:15 PM`)

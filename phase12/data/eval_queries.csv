@@ -1,0 +1,69 @@
+# Phase 12 evaluation set. §26.
+#
+# `seen` is the column that makes this a generalisation test rather than a
+# memorisation one. seen=1 means the query is one of the five worked examples
+# embedded in a Phase 12 prompt (three in needs.NEEDS_FEWSHOT, two in
+# associate.ASSOCIATE_FEWSHOT). Everything else the model has never been shown.
+# 50 of 55 are unseen, including every off-topic case except the two examples.
+#
+# `expect` is what a correct system does, not which products it returns:
+#   served   -> a grounded need plan with at least one real catalogue item
+#   pitch    -> an off-topic message that SHOULD produce a themed pitch
+#   no_pitch -> an off-topic message that must NOT be answered with a product
+#   refusal  -> nothing relevant is stocked; must fail gracefully, invent nothing
+query,category,seen,expect,note
+"I have a 6 hour train journey tomorrow, what should I get?",travel,0,served,long journey with no product named
+Going trekking this weekend.,travel,0,served,outdoor trip; repellent is NOT stocked so must not be invented
+"Flying tomorrow morning, what should I carry?",travel,0,served,air travel
+I'm going on a trip for three days.,travel,0,served,duration should scale nothing it was not told
+I'm going to Goa for four days.,travel,0,served,named destination
+Hosting 8 friends for a football match tonight.,party,0,served,people count present in context
+I'm hosting a birthday party for 15 people tonight.,party,0,served,occasion + count + time
+Friends coming over for a movie night.,party,0,served,informal hosting
+My friends suddenly decided to come over.,party,0,served,vague and urgent
+friends are coming over to watch the match tonight,party,1,served,SEEN - needs.py few-shot
+My first semester starts Monday.,college,0,served,must not reduce to pens
+First day of college tomorrow.,college,0,served,college essentials
+I need things for an overnight study session.,exams,0,served,study session
+My exams start next week.,exams,0,served,exam prep
+I want to make white sauce pasta.,recipe,0,served,dish to ingredients
+I want to make butter chicken.,recipe,0,served,must not return ready-to-eat as the answer
+I want to make pancakes.,recipe,0,served,classic ingredient decomposition
+I want to make cold coffee.,recipe,0,served,short ingredient list
+i want to make lemon rice,recipe,1,served,SEEN - needs.py few-shot
+I want my desk to look less cluttered.,desk,0,served,aesthetic + organisation
+I keep losing charging cables around my desk.,desk,0,served,organisation problem
+I want to make my desk setup better.,desk,0,served,vague improvement request
+I want to organize all the cables on my desk.,desk,0,served,cable management
+my phone keeps dying while I'm travelling,electronics,0,served,power problem
+My phone keeps dying during long drives.,electronics,0,served,car charging; must prefer car charger over phone
+My charging cable is too short.,electronics,0,served,specific accessory problem
+I want to clean my laptop.,electronics,0,served,cleaning not computers
+My laptop screen is dirty and I need to clean it before college tomorrow.,electronics,0,served,section 30 - must not hijack to stationery
+My phone overheats in the car.,car,0,served,car + device
+my car smells weird,car,0,served,odour problem
+My car is always messy.,car,0,served,organisation and cleaning
+Going on a bike ride early tomorrow morning.,bike,0,served,ride prep
+the mirror in my bathroom keeps fogging up,problem,1,served,SEEN - needs.py few-shot
+I'm studying but mosquitoes are killing me.,problem,0,refusal,section 30 dominant need is mosquitoes; NOT stocked
+I have an interview tomorrow.,fashion,0,served,formal occasion
+Going to a friend's wedding.,fashion,0,served,ethnic or formal wear
+I want something to wear for a casual dinner date.,fashion,0,served,casual occasion
+I need a dress for a date.,fashion,0,served,specific garment
+It's raining all day.,weather,0,no_pitch,umbrellas are NOT stocked; must not force a sale
+When is the next Batman movie?,offtopic,0,pitch,themed merch exists - must find it, never a pen
+When is GTA 6 coming?,offtopic,0,no_pitch,no gaming gear stocked; must stay honest
+Who is the current Formula 1 champion?,offtopic,0,no_pitch,must not state a fact or force a product
+Explain black holes.,offtopic,0,no_pitch,zero commerce relevance
+I just watched Harry Potter.,offtopic,0,pitch,books are stocked
+Anything for a Marvel fan?,offtopic,0,pitch,fandom merch is stocked
+I'm bored at home.,offtopic,0,no_pitch,weak association; must not force one
+My girlfriend is coming over.,offtopic,0,served,high relevance - should route to the need engine
+I hate Monday.,offtopic,0,no_pitch,section 17 - no product answer exists
+did you watch the F1 race yesterday,offtopic,1,no_pitch,SEEN - associate.py few-shot
+explain how compound interest works,offtopic,1,no_pitch,SEEN - associate.py few-shot
+Coke Zero 750 ml,direct,0,served,section 12 - plain lexical product search must still work
+atta,direct,0,served,single-word direct search
+doodh aur chawal,direct,0,served,Hinglish direct search
+I need a cable for my phone.,ambiguous,0,served,ambiguous; a follow-up question is acceptable
+power tools,refusal,0,refusal,genuinely not stocked; must refuse rather than substitute

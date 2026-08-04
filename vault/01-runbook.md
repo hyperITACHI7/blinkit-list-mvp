@@ -137,11 +137,19 @@ test client).
 ```powershell
 $py = "C:\Users\anshs\OneDrive\Documents\BhibeChoding\GraduationProject\Discovery Engine\phase0\.venv\Scripts\python.exe"
 $base = "C:\Users\anshs\OneDrive\Documents\BhibeChoding\GraduationProject\MVP"
-foreach ($d in @(@("build","verify_phase0.py"),@("build","verify_phase1.py"),@("phase2","verify_phase2.py"),@("phase3","verify_phase3.py"),@("phase4","verify_phase4.py"),@("phase5","verify_phase5.py"),@("phase6","verify_phase6.py"),@("phase7","verify_phase7.py"),@("phase8","verify_phase8.py"),@("phase9","verify_phase9.py"),@("phase10","verify_phase10.py"),@("phase11","verify_phase11.py"))) { Set-Location "$base\$($d[0])"; $r = & $py $d[1] 2>$null | Select-String -Pattern "checks passed"; Write-Output "$($d[0])/$($d[1]) -> $r" }
+foreach ($d in @(@("build","verify_phase0.py"),@("build","verify_phase1.py"),@("phase2","verify_phase2.py"),@("phase3","verify_phase3.py"),@("phase4","verify_phase4.py"),@("phase5","verify_phase5.py"),@("phase6","verify_phase6.py"),@("phase7","verify_phase7.py"),@("phase8","verify_phase8.py"),@("phase9","verify_phase9.py"),@("phase10","verify_phase10.py"),@("phase11","verify_phase11.py"),@("phase12","verify_phase12.py"))) { Set-Location "$base\$($d[0])"; $r = & $py $d[1] 2>$null | Select-String -Pattern "checks passed"; Write-Output "$($d[0])/$($d[1]) -> $r" }
 ```
 
 Expected: `8/8, 10/10, 8/8, 28/28, 56/56, 13/13, 14/14, 19/19, 11/11, 8/8,
-11/11, 10/10`. See [[04-numbers#Suite sizes]].
+11/11, 10/10, 13/13`. See [[04-numbers#Suite sizes]].
+
+Phase 12 also has a **generalisation** run, which is not part of the sweep
+because it makes ~100 live Groq calls and takes minutes:
+
+```powershell
+cd MVP\phase12
+& $py run_eval.py          # 55 queries; the UNSEEN row is the result
+```
 
 ## Rebuild the catalogue after editing taxonomy or category aliases
 
@@ -156,7 +164,15 @@ cd ..\phase10
 & $py load_categories.py          # phase10/data/category_aliases.csv -> category_alias
 cd ..\phase2
 & $py run_phase2.py               # re-derives occasion_leaf and servability
+cd ..\phase12
+& $py enrich_leaves.py            # inferred search metadata for the need engine
 ```
+
+⚠️ `enrich_leaves.py` is last because it hashes each leaf's FACTS
+(`l1|l2|leaf_name|synonyms`) and skips anything unchanged — run it before a
+taxonomy edit and it will skip the very rows the edit was about. It is
+idempotent, so re-running after is free; `--force` re-derives everything and
+`--offline` needs no Groq at all.
 
 ⚠️ `embed_leaves.py` is easy to forget. The embedding tier is DISABLED
 ([[05-decisions#D3]]) so nothing at runtime reads `leaf_embedding` — but

@@ -90,6 +90,16 @@ if str(_PHASE11_DIR) not in sys.path:
     sys.path.insert(0, str(_PHASE11_DIR))
 import proposal as proposallib  # noqa: E402
 
+# Phase 12 — the need engine. Sits on Phase 6 the same way every other phase
+# does, and is reached from exactly two places: the shared "no idea what that
+# is" path (_unknown_thing) and the chitchat branch. It is additive at both:
+# if it produces nothing, the pre-Phase-12 behaviour runs unchanged.
+_PHASE12_DIR = Path(__file__).resolve().parent.parent / "phase12"
+if str(_PHASE12_DIR) not in sys.path:
+    sys.path.insert(0, str(_PHASE12_DIR))
+import p12config          # noqa: E402,F401
+import answer as answerlib  # noqa: E402
+
 INTENTS = {
     "add_items", "remove_items", "build_cart", "occasion",
     "show_list", "clear_list", "browse_category", "chitchat",
@@ -492,7 +502,9 @@ def _reply_no_category(conn, phrase: str) -> str:
             f"Name any item you want and I'll add it regardless.")
 
 
-def _unknown_thing(conn, user_id: str, phrase: str, embedder) -> tuple[str, dict]:
+def _unknown_thing(conn, user_id: str, phrase: str, embedder,
+                   history: list[dict] | None = None,
+                   full_text: str | None = None) -> tuple[str, dict]:
     """The shared "I have no idea what that is" path — RAG first, honest
     refusal second.
 
@@ -511,6 +523,31 @@ def _unknown_thing(conn, user_id: str, phrase: str, embedder) -> tuple[str, dict
     items were always the weakest thing in the app to be writing to
     someone's list unasked — they are unverified by construction (D6).
     """
+    # Phase 12 FIRST. This is the path a situational message lands on — "I'm
+    # hosting fifteen people tonight", "my phone keeps dying in the car" —
+    # because none of them names a leaf or a category, so every deterministic
+    # tier above has already failed.
+    #
+    # The need engine is strictly stronger than the Phase 7 fallback below it
+    # for exactly this input: that one asks for a flat item list against the
+    # raw phrase, this one decomposes the situation into needs first, searches
+    # each need separately, and keeps the results grouped so one strong need
+    # cannot flood the answer. But it is added IN FRONT rather than replacing
+    # it — live_occasion_fallback still handles the case where the phrase does
+    # name a coherent thing we simply have no curated list for, and a Groq
+    # failure in one is not a failure in the other.
+    # The need engine reads the WHOLE message; everything below reads the
+    # extracted phrase. That split is deliberate. `phrase` has been through
+    # _browse_phrase()/the classifier's item extraction, which is right for
+    # naming what we don't stock ("I don't stock power tools yet") and wrong
+    # for reasoning about a situation — "my phone keeps dying in the car"
+    # reduces to "phone", and the car, the dying and the travelling are
+    # exactly the parts a need engine needs.
+    served = answerlib.answer_situation(
+        conn, user_id, (full_text or phrase), history)
+    if served is not None:
+        return served
+
     fb = live_suggest.live_occasion_fallback(conn, phrase, embedder)
     if fb and fb.items:
         items = proposallib.store(
@@ -533,9 +570,20 @@ def _unknown_thing(conn, user_id: str, phrase: str, embedder) -> tuple[str, dict
 def _phrase_chitchat(text: str, history) -> str:
     """The ONLY sentence the model is allowed to author, and it is bounded.
 
-    No action was taken, so there is no fact to get wrong. It is still
-    rejected if it contains a digit — that structurally prevents an invented
-    price or count, rather than asking the model not to write one.
+    No action was taken, so there is no ACTION to get wrong. But "no action"
+    was never the same as "no fact": asked to explain quantum entanglement,
+    the model happily explained quantum entanglement — a confident,
+    unverifiable, unsourced claim shipped to a shopper by a grocery app.
+    That is the §19 failure, and the no-digit rule does not catch it because
+    most fabrications contain no numerals.
+
+    So the refusal is now instructed explicitly AND the model is told what to
+    do instead, which is the part that makes it stick: an instruction to
+    withhold with no alternative tends to get ignored.
+
+    The digit rule stays. It is structural rather than instructed, and it
+    still blocks the one class of fabrication that always needs a numeral —
+    an invented price, count, or release date.
     """
     try:
         p1config.add_parent_to_path()
@@ -546,7 +594,13 @@ def _phrase_chitchat(text: str, history) -> str:
               "You are a grocery list assistant. Reply in ONE short friendly "
               "sentence, under 140 characters. Never use digits or numerals. "
               "Never claim to have added, removed or bought anything. Never "
-              "name a specific product or price. Plain text only."},
+              "name a specific product or price. Plain text only.\n"
+              "You are NOT a general-knowledge source. If they asked you to "
+              "explain something, or asked about news, a score, a release "
+              "date, a fact or any topic outside shopping: do NOT answer it "
+              "and do NOT state any fact about it. Say warmly that it is "
+              "outside what you can help with, and offer to help with their "
+              "list instead."},
              {"role": "user", "content": (text or "")[:200]}],
             max_tokens=80, temperature=p1config.GROQ_TEMPERATURE)
     except Exception:
@@ -630,7 +684,8 @@ def respond(conn, user_id: str, text: str, embedder=None) -> dict:
         if cat:
             reply, payload = _browse_result(conn, user_id, cat)
         else:
-            reply, payload = _unknown_thing(conn, user_id, phrase, embedder)
+            reply, payload = _unknown_thing(conn, user_id, phrase, embedder,
+                                            prior, text)
 
     elif intent == "add_items":
         if not phrases:
@@ -649,7 +704,8 @@ def respond(conn, user_id: str, text: str, embedder=None) -> dict:
                 intent = "browse_category"
                 reply, payload = _browse_result(conn, user_id, cat)
             else:
-                reply, payload = _unknown_thing(conn, user_id, phrase, embedder)
+                reply, payload = _unknown_thing(conn, user_id, phrase,
+                                                embedder, prior, text)
             _log(conn, user_id, "assistant", reply, intent, src, payload)
             return {"reply": reply, "intent": intent, "intent_src": src,
                     "payload": payload}
@@ -753,8 +809,20 @@ def respond(conn, user_id: str, text: str, embedder=None) -> dict:
             # still re-validated through resolve() before anything from it
             # is shown, and is still never written to occasion/occasion_leaf
             # (D14, phase7/live_suggest.py).
+            #
+            # `full_text` is the UNSTRIPPED original, not
+            # engine.strip_budget(text) again. budget.strip_budget() deletes
+            # every bare number and the literal word "for" — right for
+            # isolating an occasion NAME ("rajma for 4 people" -> "rajma"),
+            # wrong for the need engine, which needs "8" in "hosting 8
+            # friends" and "for" in "trip for three days" to understand the
+            # situation. Found by reading need_plan_log mid-eval: "I'm going
+            # on a trip for three days" was reaching needs.py as "I'm going
+            # on a trip three days" — still usable, but a needless, silent
+            # information loss with no reason to accept it.
             reply, payload = _unknown_thing(
-                conn, user_id, engine.strip_budget(text), embedder)
+                conn, user_id, engine.strip_budget(text), embedder,
+                prior, text)
 
     elif intent == "show_list":
         rows = conn.execute(
@@ -773,11 +841,55 @@ def respond(conn, user_id: str, text: str, embedder=None) -> dict:
         reply = "Cleared. Fresh list, and the cart with it."
 
     else:
-        # Part B — pick a product deterministically (never the model), then
-        # let the model phrase ONE playful, structurally-restricted line
-        # around it. Falls through to the original chitchat line if there is
-        # nothing to pitch (empty catalog — shouldn't happen in practice).
-        pivot = pivotlib.pick_pivot(conn, user_id, text)
+        # OFF-TOPIC. Three tiers, and the last one sells nothing. The order
+        # is not the obvious one, because pick_pivot's two deterministic
+        # tiers are not equally safe to run early.
+        #
+        #   1. detect_greeting_mismatch -> pick_pivot(allow_blind=False).
+        #      A time-of-day greeting slip ("good evening" at 9am) is a pure
+        #      clock comparison — no model, no query — and specific enough
+        #      that it should always win. Checked first and ONLY for this.
+        #
+        #   2. phase12/associate.py. Derive the theme and entities from what
+        #      was actually said, search the REAL catalogue for them, and
+        #      pitch only if something clears the relevance gate. This is
+        #      what finds Spider-Man merchandise for a Spider-Man question,
+        #      routes a shopping situation to the need engine, and stays
+        #      silent about a physics question.
+        #
+        #   3. pick_pivot(allow_blind=False) again, now reaching its OTHER
+        #      tier, `_topic_pick` — a single word of the message matched
+        #      against authored synonyms. This has to run AFTER association,
+        #      not before: "my phone keeps dying while I'm travelling"
+        #      matches the word "phone" and pitches a Fandom phone case. The
+        #      message is a charging problem; the word match found a novelty
+        #      item. Running association first sends it to the need engine
+        #      (relevance 0.7, a real problem) and the word match never sees
+        #      it. `_topic_pick` earns its place as the no-model
+        #      degradation: if Groq is unavailable, association returns None
+        #      and a literal product word in the message beats nothing.
+        #
+        #   4. a plain conversational reply, with no product in it at all —
+        #      a normal outcome, not a failure. §16: relevance beats
+        #      selling, and there is deliberately no universal fallback
+        #      product (`allow_blind=False` is what removes it — see
+        #      phase7/pivot.py:pick_pivot).
+        #
+        # `allow_blind=False` in BOTH calls is what stops this from ever
+        # reaching the occasion-gap ranking or the seeded-evergreen rotation
+        # — neither of which has ever read the message, and both of which
+        # were the actual source of "whatever I say, it tries to sell me a
+        # pen."
+        pivot = (pivotlib.pick_pivot(conn, user_id, text, allow_blind=False)
+                 if pivotlib.detect_greeting_mismatch(text) else None)
+        if not pivot:
+            assoc = answerlib.answer_offtopic(conn, user_id, text, prior)
+            if assoc is not None:
+                reply, payload = assoc
+                _log(conn, user_id, "assistant", reply, intent, src, payload)
+                return {"reply": reply, "intent": intent, "intent_src": src,
+                        "payload": payload}
+            pivot = pivotlib.pick_pivot(conn, user_id, text, allow_blind=False)
         if pivot:
             reply, src = pivotlib.phrase_pivot_safe(text, pivot)
             conn.execute(

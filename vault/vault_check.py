@@ -135,6 +135,10 @@ def main() -> int:
             "SELECT count(*) FROM category_alias").fetchone()
         r.eq("category aliases", "82", str(aliases))
 
+        enriched, = conn.execute(
+            "SELECT count(*) FROM leaf_enrichment").fetchone()
+        r.eq("leaf_enrichment rows", "264", str(enriched))
+
         # ---- headline metrics match the note ------------------------------
         for metric, pattern in [
             ("resolution_accuracy_real",

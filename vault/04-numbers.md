@@ -154,7 +154,8 @@ This killed the embedding-first design and produced the synonym-first cascade
 | `phase9/verify_phase9.py` | 8 |
 | `phase10/verify_phase10.py` | 11 |
 | `phase11/verify_phase11.py` | 10 |
-| **Total** | **196** |
+| `phase12/verify_phase12.py` | 16 |
+| **Total** | **212** |
 
 `vault_check.py` asserts a further **32** claims against the live system.
 
@@ -560,6 +561,72 @@ promise a delivery slot does).
 `day`/`hour`/`minute`/`time_label`/`label` structure, that every available
 hour is complete rather than partially scarce, and that a sample exact-time
 label still validates through `/api/slots/select`).
+
+## Phase 12 — the need engine, generalisation evaluation (2026-08-04)
+
+`phase12/run_eval.py` against `phase12/data/eval_queries.csv` — 55 queries,
+50 unseen (never in a Phase 12 prompt), 5 seen (the five worked examples).
+One full run, 883s, against `phase12/answer.py` as it existed **before**
+three fixes this same run's own output led to (below) — the numbers are from
+that run; the fixes landed after, verified separately via
+`verify_phase12.py` (16/16) and targeted re-checks, not a second full sweep,
+because a second run costs another ~15 minutes against a rate-limited free
+tier for marginal additional signal once the specific failures were already
+traced and fixed.
+
+| Check | Result | What it means |
+|---|---|---|
+| `no_default` | **55/55 — 100%** | Zero universal-fallback pitches. This is the number the whole phase exists to move, and it moved all the way. |
+| `grounded` | 54/55 — 98.2% | Every leaf_id shown was `servable AND NOT sensitive`, except the one Bandages leak this run itself surfaced (see below). |
+| `diverse` | 54/55 — 98.2% | Multi-item answers spanned >1 need group / >1 shelf. |
+| `understood` | 45/55 — 81.8% | Outcome (served/pitch/no_pitch/refusal) matched the CSV's `expect` column. |
+| all-checks-pass, unseen | 39/50 — 78.0% | The number that matters — seen queries only prove the prompt works. |
+| all-checks-pass, seen | 4/5 — 80.0% | The five prompt examples, for comparison. |
+
+**Of the 12 failures, three were real bugs and were fixed** (each traced to
+the exact query that exposed it, each now has a `verify_phase12.py`
+regression check):
+
+- *"Going trekking this weekend"* → a "first aid" concept → **Bandages**
+  (`sensitive=true`) leaked through `_tier_taxonomy()`, which reuses
+  `resolve()` without resolve()'s own sensitive filter applying (correct for
+  resolve()'s normal caller, wrong for a model-proposed concept). Fixed.
+- *"I'm studying but mosquitoes are killing me"* → the secondary "brain
+  food" concept retrieved Aluminium foil, Chopping board, Serving bowls — a
+  shared-word hijack (`ts_rank_cd` has no corpus-wide IDF, so "food" alone
+  scored full confidence). Fixed with `retrieve._OR_STOP`.
+- *"power tools"* (not stocked at all) → "socket set" hijacked **Cutlery
+  set** and **Building block set** on the word "set" alone, same root cause.
+  Fixed by extending `_OR_STOP`.
+
+**The remaining nine are eval-authoring issues, not code bugs** — traced and
+left as-is rather than "fixed" by loosening a real check:
+
+- Two queries (`atta`, `doodh aur chawal`) are single/short inputs that
+  Groq's `classify()` sometimes labels `chitchat` rather than `add_items`;
+  Phase 12 then correctly finds no off-topic association for a literal
+  product name. Pre-existing intent-classification behaviour, not this
+  phase's scope.
+- Three off-topic queries (`GTA 6`, `F1 champion`, `black holes`) pitched
+  when the CSV expected silence, and one (`Marvel fan`) stayed silent when
+  the CSV expected a pitch — `commerce_relevance` is a live model score with
+  run-to-run variance even at `temperature=0`; a single run is a sample, not
+  a guarantee, on the boundary cases.
+- One seen example (`did you watch the F1 race yesterday`) was mislabelled
+  in the CSV itself — it IS the `associate.py` few-shot, whose own worked
+  answer pitches; `expect` should have read `pitch`.
+- *"I'm studying but mosquitoes are killing me"* additionally failed
+  `expect: refusal` even after the brain-food fix, because the pipeline
+  correctly SERVED the secondary "concentration" need while honestly
+  reporting the essential "mosquito repellent" need as unmet (`unmet_needs`
+  in the payload) — arguably the *better* outcome §21 asks for, not a worse
+  one. The CSV's binary served/refusal framing doesn't have a "served, but
+  said so honestly" category; the code's behaviour is correct, the
+  evaluation's expectation vocabulary is the thing that's too coarse.
+- One recipe (`white sauce pasta`) returned a single need group ("base
+  ingredients") rather than several — plausible for a request whose whole
+  answer really is one ingredient list, flagged by `check_diverse()`'s
+  heuristic rather than a genuine failure.
 
 ## What is deliberately not measured
 

@@ -289,16 +289,121 @@ class PivotChoice:
     leaf_id: int; leaf_name: str; l1: str; l2: str
     reason_code: str    # catalog_gap | seeded_evergreen
 
-pick_pivot(conn, user_id) -> PivotChoice | None
-    # deterministic, no model — catalog_gap (reuses find_gaps-style scoring
-    # + phase3/engine.py's _quota_blocked) if the user owns anything, else
-    # seeded_evergreen (hash(user_id + today) — same seed pattern as
-    # /api/slots, phase4/app.py:777)
+pick_pivot(conn, user_id, text="", allow_blind=True) -> PivotChoice | None
+    # deterministic, no model. Tiers: greeting-mismatch -> _topic_pick ->
+    # [catalog_gap -> seeded_evergreen].
+    # ⚠️ allow_blind=False stops after _topic_pick — the two tiers that
+    # actually READ the message — and returns None instead of falling
+    # through to the last two, which never have. chat.py ALWAYS calls it
+    # that way; the blind tiers are the ball-pen bug. See [[05-decisions#D20]].
 validate_pivot(text, leaf_name) -> str | None
     # rejects: empty/too long, ANY digit (structurally blocks a fabricated
     # date, same mechanism as copy_layer's price guard), leaf_name absent
 phrase_pivot(client, text, pivot) -> str | None    # ONE bounded Groq call
 phrase_pivot_safe(text, pivot) -> tuple[str, str]  # (line, "groq"|"template")
+```
+
+## Phase 12 — the need engine
+
+The stage that turns a SITUATION into products. See [[05-decisions#D20]].
+Reached from exactly two places in `chat.py`: `_unknown_thing()` and the
+chitchat branch. Both are additive — if Phase 12 returns `None`, the
+pre-Phase-12 behaviour runs unchanged.
+
+### `phase12/needs.py` — situation to needs (the only model call here)
+```python
+INTENT_TYPES: set[str]   # product_search occasion_planning problem_solving
+                         # recipe trip setup gifting browse off_topic
+PRIORITIES = ("essential", "useful", "optional")
+
+@dataclass
+class NeedGroup:
+    need: str; priority: str; search_concepts: list[str]
+
+@dataclass
+class NeedPlan:
+    query: str; intent_type: str; context: dict
+    commerce_relevance: float          # 0.0-1.0, model-scored
+    need_groups: list[NeedGroup]
+    source: str                        # groq | deterministic | none
+    ms: int
+    is_empty -> bool; all_concepts -> list[str]; as_dict() -> dict
+
+build_plan(query, history=None, catalogue_hint="") -> NeedPlan
+    # ONE bounded Groq call. NEVER raises — any failure returns
+    # deterministic_plan(), which treats the message as one search concept.
+parse_plan(query, content) -> NeedPlan | None   # validate-only, no I/O
+deterministic_plan(query) -> NeedPlan
+```
+⚠️ `parse_plan` **re-sorts** need groups essential-first. The model's ordering
+is not trusted, because that ordering decides who gets the last slots under
+`RETRIEVE_TOTAL_CAP`.
+
+### `phase12/retrieve.py` — concepts to leaves (NO model in this file)
+```python
+PRIORITY_WEIGHT = {"essential": 1.00, "useful": 0.94, "optional": 0.88}
+
+@dataclass
+class Hit:      leaf_id, leaf_name, l1, l2, score, tier, concept
+@dataclass
+class GroupResult:  need, priority, hits: list[Hit]
+@dataclass
+class Retrieval:    groups, trace;  leaf_ids -> list[int]; is_empty -> bool
+
+catalogue_hint(conn, limit=20) -> str      # compact L1 list for the prompt
+search_concept(conn, concept, allow_broadening=True) -> (list[Hit], dict)
+retrieve_for_plan(conn, plan) -> Retrieval
+```
+Tiers, best-wins per leaf:
+`exact 1.00 > synonym 0.95 > enrich_alias 0.80 > enrich_fts 0.68 >
+enrich_trigram 0.60 > broadened 0.55`, each scaled by
+`QUALITY_FLOOR + (1-QUALITY_FLOOR) * quality`, then dropped below
+`KEEP_FLOOR`. Numbers in [[04-numbers#Phase 12]].
+
+⚠️ **Empty is a valid result.** There is no default product anywhere in this
+file, and `KEEP_FLOOR` is what makes returning nothing reachable.
+
+### `phase12/associate.py` — off-topic topic to commerce, dynamically
+```python
+@dataclass
+class Association:
+    theme: str; entities: list[str]
+    is_situation: bool                 # THE ROUTER — not commerce_relevance
+    commerce_relevance: float; concepts: list[str]
+    hits: list[Hit]; band: str         # high | medium | low
+    best -> Hit | None
+
+associate(conn, text) -> Association | None
+should_pitch(assoc) -> bool            # band in (high, medium) AND hits
+```
+⚠️ Entity matches are ranked ABOVE concept matches at `medium` band only.
+At `high` the shopper is already shopping and the concepts are the answer.
+
+### `phase12/answer.py` — composing the reply
+```python
+answer_situation(conn, user_id, text, history=None, plan=None)
+    -> (reply, payload) | None     # payload["outcome"] == "need_plan"
+answer_offtopic(conn, user_id, text, history=None)
+    -> (reply, payload) | None     # "commerce_association", or routes to
+                                   # answer_situation when is_situation
+log_plan(conn, user_id, plan, result, outcome)   # never raises
+```
+
+### `phase12/jsonsafe.py`
+```python
+loads(content) -> dict | None   # strips fences, removes trailing commas,
+                                # closes truncated brackets. Returns dicts
+                                # only — a list or scalar is a misread.
+```
+
+### Build steps (not runtime paths)
+```bash
+python phase12/apply_schema.py          # leaf_enrichment + need_plan_log
+python phase12/enrich_leaves.py         # idempotent; skips unchanged leaves
+python phase12/enrich_leaves.py --offline   # deterministic, no Groq
+python phase12/enrich_leaves.py --force     # re-derive everything
+python phase12/run_eval.py              # the 55-query generalisation test
+python phase12/demo.py "<query>"        # print every pipeline stage
 ```
 
 ## `phase8/draft.py` — the clarify-then-draft wizard's state machine
@@ -373,9 +478,10 @@ Always pass `temperature=config.GROQ_TEMPERATURE`.
 | POST | `/api/occasion/draft/commit` | `{user_id, leaf_ids?}` — the ONLY place a draft ever reaches `list_line`; omit `leaf_ids` to commit everything currently in `draft_items` |
 | GET | `/api/proposal` | `?user_id=` — pending tick list, for re-hydrating after a page refresh (Phase 11); `null` when nothing awaits a decision |
 | POST | `/api/proposal/commit` | `{user_id, leaf_ids?}` — the ONLY place a proposal reaches `list_line`. `leaf_ids` is intersected with the stored proposal, so an id never offered cannot be written; 400 when no proposal is pending |
+| GET | `/api/debug/need-plan` | `?user_id=&limit=` — Phase 12's `need_plan_log` trace (§27): intent, context, need groups, per-concept retrieval scores, final leaf ids. **404 unless `DEBUG_ROUTES=1`** in the environment — never set on the deployed service; this is a development instrument and the log holds raw model output |
 
-`preflight()` runs on boot and applies Phase 4, Phase 6, Phase 7, Phase 8
-**and** Phase 9 schema.
+`preflight()` runs on boot and applies Phase 4, Phase 6, Phase 7, Phase 8,
+Phase 9, Phase 10, Phase 11 **and** Phase 12 schema.
 
 `read_cart()` (`phase4/app.py`) carries two more keys since Phase 9:
 `delivery` (`{label}` or `null`) and `payment` (`{method, amount, paid_at}`

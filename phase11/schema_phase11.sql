@@ -26,5 +26,19 @@ CREATE TABLE IF NOT EXISTS list_proposal (
     items      JSONB NOT NULL DEFAULT '[]',
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     CONSTRAINT proposal_kind_known
-        CHECK (kind IN ('occasion', 'live_fallback', 'category'))
+        CHECK (kind IN ('occasion', 'live_fallback', 'category', 'need_plan'))
 );
+
+-- 'need_plan' (Phase 12) was added after this table already existed in every
+-- running database, and `CREATE TABLE IF NOT EXISTS` skips the whole statement
+-- when the table is there — so the constraint above would never have been
+-- revised and the new kind would be rejected by the old rule, with nothing to
+-- indicate the schema file and the database disagreed.
+--
+-- Re-asserting it makes re-running this file CONVERGE the database on what the
+-- file currently says, rather than only on what it said the first time.
+-- Dropping and re-adding a CHECK rewrites no data and holds only a brief lock.
+ALTER TABLE list_proposal DROP CONSTRAINT IF EXISTS proposal_kind_known;
+ALTER TABLE list_proposal
+    ADD CONSTRAINT proposal_kind_known
+    CHECK (kind IN ('occasion', 'live_fallback', 'category', 'need_plan'));

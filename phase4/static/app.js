@@ -401,16 +401,27 @@ function renderPicker(afterEl, items, { endpoint, title }) {
 
   const box = document.createElement("div");
   box.className = "pick";
+  /* Phase 12 items carry the need group they came from. Emitting a heading
+     when it changes is what turns eleven rows into "drinks / snacks / clean
+     up" — the difference between a list and a plan. Items are already
+     grouped and ordered server-side, so this only has to notice the change;
+     every earlier proposal kind has no `need` and renders exactly as before. */
+  let lastNeed = null;
   const rows = items
-    .map(
-      (i) => `
+    .map((i) => {
+      let head = "";
+      if (i.need && i.need !== lastNeed) {
+        lastNeed = i.need;
+        head = `<div class="pick-group">${esc(i.need)}</div>`;
+      }
+      return `${head}
       <button class="pick-row is-on" data-leaf="${i.leaf_id}">
         <span class="tick is-on">✓</span>
         <span class="pick-name">${esc(i.leaf_name)}${
           i.unit_qty > 1 ? ` <span class="pick-qty">x${i.unit_qty}</span>` : ""
         }</span>
-      </button>`
-    )
+      </button>`;
+    })
     .join("");
   box.innerHTML = `
     ${title ? `<div class="pick-title">${esc(title)}</div>` : ""}

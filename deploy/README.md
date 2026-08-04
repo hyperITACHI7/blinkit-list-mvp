@@ -75,15 +75,27 @@ The build scripts cannot run on the host:
 - `phase3`'s nudge-copy cache is 138 rows of live Groq output.
 - `build/gen_synthetic_products.py` is deterministic but seeded off data the
   first two produce.
+- `phase12/enrich_leaves.py` is ~45 live Groq calls against a free tier that
+  rate-limits hard; a full run takes minutes of backoff and would blow the
+  build timeout. Its output is in the dump.
 
 So `seed.sql` is `pg_dump --no-owner --no-privileges -n mvp` — the `mvp`
-schema only, ~3.5 MB, 32 tables. It contains no credentials and no personal
+schema only, ~4.1 MB, 34 tables (Phase 12 added `leaf_enrichment` and
+`need_plan_log`). It contains no credentials and no personal
 data: every product, price and rating is synthetic and badged, except 13
 real Open Food Facts rows which carry their own provenance.
 
 Verified by restoring into an empty database: loads with **zero errors** and
-yields 264 leaves, 796 products, 42 occasions, 138 nudge-copy rows and 82
-category aliases — the same counts `vault_check.py` asserts.
+yields 264 leaves, 796 products, 42 occasions, 138 nudge-copy rows, 82
+category aliases and 264 `leaf_enrichment` rows — the same counts
+`vault_check.py` asserts.
+
+⚠️ **`leaf_enrichment` must be in the dump.** It is what the Phase 12 need
+engine searches against, and it cannot be rebuilt on the host. Without it the
+app still runs — the authored resolver tiers carry every query — but
+situational requests ("my phone keeps dying in the car") stop finding
+anything, silently, with no error anywhere. If a deployed copy answers
+product names fine and situations badly, check that table first.
 
 Regenerate it after a taxonomy change:
 
