@@ -44,7 +44,7 @@ def get_conn() -> psycopg.Connection:
     # explicitly included in it, otherwise it drops the connection.
     host = parsed.hostname or ""
     if "neon.tech" in host and host.startswith("ep-") and "endpoint=" not in existing_opts:
-        endpoint = host.split(".")[0].replace("-pooler", "")
+        endpoint = host.split(".")[0]
         opt = f"endpoint={endpoint} {opt}"
         
     if existing_opts:
