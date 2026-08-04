@@ -61,9 +61,14 @@ unavailable or rate-limited, so it stays usable without a key.
 
 ## Deploying
 
-[`render.yaml`](render.yaml) is a Render blueprint — web service plus
-Postgres. `GROQ_API_KEY` is prompted for once and stored encrypted; it is
-never committed. See [`deploy/README.md`](deploy/README.md).
+Web service on Render ([`render.yaml`](render.yaml) is a blueprint),
+database on Neon. Render's free Postgres is limited to one per account and
+is deleted after 90 days, so the database lives elsewhere — the app doesn't
+care, since everything it owns is namespaced into an `mvp` schema.
+
+`DATABASE_URL` and `GROQ_API_KEY` are prompted for once and stored
+encrypted; neither is ever committed. See
+[`deploy/README.md`](deploy/README.md).
 
 ## Verification
 

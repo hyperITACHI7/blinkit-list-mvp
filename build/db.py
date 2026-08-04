@@ -18,8 +18,24 @@ def get_conn() -> psycopg.Connection:
     public stays on the path so the MVP can read the parent project's mined
     corpus (raw_mentions et al.) for source S4 and the Phase 5 accuracy
     sample — read-only, and never written to.
+
+    search_path is sent in the STARTUP packet (`options`), not only as a
+    separate `SET`. Against a plain Postgres the two are equivalent. Against
+    a transaction-mode connection pooler — Neon's pooled endpoint, PgBouncer,
+    Supabase's 6543 port — they are not: this connection is autocommit, so
+    every statement is its own transaction and may land on a different backend
+    than the `SET` did. The `SET` would silently stop applying and every
+    unqualified table name would fail to resolve.
+
+    The `SET` stays as well. It is harmless when `options` already did the
+    job, and it keeps working if a caller ever hands us a connection string
+    that overrides `options` for its own reasons.
     """
-    conn = psycopg.connect(DATABASE_URL, autocommit=True)
+    conn = psycopg.connect(
+        DATABASE_URL,
+        autocommit=True,
+        options=f"-c search_path={SCHEMA},public",
+    )
     conn.execute(f"SET search_path TO {SCHEMA}, public")
     return conn
 

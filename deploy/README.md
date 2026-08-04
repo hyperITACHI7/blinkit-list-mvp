@@ -10,34 +10,50 @@ deterministic keyword classifier and the model-written lines are replaced by
 templates. That is a designed fallback, not a degraded mode nobody tested
 (`vault/05-decisions.md` D10).
 
-## Render
-
-`render.yaml` in the repo root is a blueprint: **New → Blueprint**, point it
-at the repo. It creates the web service and prompts once each for
-`DATABASE_URL` and `GROQ_API_KEY`.
+## The database: Neon, not Render
 
 ⚠️ **The blueprint deliberately does NOT create a database.** Render allows
 one free Postgres per account; declaring another fails the whole blueprint
 with *"cannot have more than one active free tier database"* and cancels the
-web service with it.
+web service with it. Render's free Postgres is also **deleted after 90
+days**, which is a poor fit for something meant to stay linkable.
 
-It does not need its own. Everything this app owns is namespaced into a
-schema called `mvp` (`build/config.py:SCHEMA`; `get_conn()` pins
-`search_path` to `mvp, public`), so it **coexists** with whatever else is in
-a database instead of competing for it. That is the same arrangement it uses
-locally, where it shares the parent project's container and stands up no
-infrastructure of its own.
+So the database lives on **Neon** (free tier: pgvector available, no 90-day
+expiry) and Render runs only the web service. Nothing in the app cares —
+everything it owns is namespaced into a schema called `mvp`
+(`build/config.py:SCHEMA`), so any Postgres with `vector` and `pg_trgm`
+available will do.
 
-So point `DATABASE_URL` at any Postgres you already have — an existing free
-Render database is fine, and its existing schemas are untouched. Use the
-**Internal** connection string when the database is on Render, the External
-one otherwise.
-
-Then seed it **once**:
+1. Create a project at [neon.tech](https://neon.tech). Any region; pick one
+   near your Render region to keep latency down.
+2. Copy its connection string. It looks like:
+   `postgresql://user:pass@ep-xxx-pooler.region.aws.neon.tech/neondb?sslmode=require`
+3. Seed it **once**, from your machine:
 
 ```bash
-psql "<External Database URL>" -f deploy/seed.sql
+psql "<neon connection string>" -f deploy/seed.sql
 ```
+
+4. Paste the same string into Render's `DATABASE_URL` prompt.
+
+### Pooled or direct — either works, and here's why that matters
+
+Neon offers two hosts: `ep-xxx-pooler...` (PgBouncer, transaction mode) and
+`ep-xxx...` (direct). **Prefer the pooler** — this app opens a fresh
+connection per request and does not pool, so the pooler is doing real work.
+
+That is only safe because `db.get_conn()` sends `search_path` in the
+connection **startup packet** (`options=-c search_path=mvp,public`), not just
+as a `SET` afterwards. Under transaction pooling with autocommit, every
+statement can land on a different backend, so a plain `SET search_path`
+silently stops applying and every unqualified table name fails to resolve.
+If you ever remove that `options=` argument, switch to the direct host.
+
+## Render
+
+`render.yaml` in the repo root is a blueprint: **New → Blueprint**, point it
+at the repo. It creates the web service and prompts once each for
+`DATABASE_URL` (the Neon string) and `GROQ_API_KEY`.
 
 `preflight()` creates the tables on boot, but not the *data* — see below.
 
@@ -100,10 +116,18 @@ version-gated `SET`.
 
 | | |
 |---|---|
-| Web service sleeps | after ~15 min idle; first request then takes ~50 s |
-| Free Postgres | **deleted after 90 days** — re-run the seed on a new one |
+| Render web service sleeps | after ~15 min idle; first request then takes ~50 s |
+| Neon database sleeps | after ~5 min idle, but wakes in well under a second |
+| Neon free storage | 0.5 GB; the seed is ~3.5 MB, so this is not a concern |
 | Groq free tier | rate-limited; a public URL means anyone can spend it |
 | Memory | 512 MB, which is why `sentence-transformers`/`torch` are not installed (D19) |
+
+The 90-day deletion that applies to Render's free Postgres does **not**
+apply to Neon — that is the main reason the database lives there.
+
+The two sleep behaviours compound on the first visit after a quiet period:
+Render wakes (~50 s), then Neon wakes (sub-second). Subsequent requests are
+normal. Nothing is lost either way.
 
 ## What is NOT real in a deployed copy
 

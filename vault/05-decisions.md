@@ -534,3 +534,21 @@ extensions, which `build/setup_db.py` used to be the only thing doing.
 ⚠️ **The word "guaranteed" was removed from the surface, not from
 reality.** Nothing about deployment makes the delivery slots real — see
 [[#D15]].
+
+**The database is on Neon, not Render.** Render allows one free Postgres per
+account and deletes it after 90 days; a blueprint declaring a second one
+fails outright and cancels the web service with it. Neon's free tier has
+pgvector and no expiry. Nothing in the app changed to allow this — every
+table it owns is already namespaced into the `mvp` schema, so any Postgres
+with `vector` and `pg_trgm` will do. Render runs the web service only.
+
+⚠️ **`get_conn()` sends `search_path` in the connection STARTUP packet**
+(`options=-c search_path=mvp,public`), not only as a `SET` afterwards. This
+is load-bearing the moment a pooler is involved. The connection is
+autocommit, so under **transaction-mode pooling** (Neon's `-pooler` host,
+PgBouncer, Supabase's 6543) each statement is its own transaction and can
+land on a different backend than the `SET` did — the `SET` silently stops
+applying and every unqualified table name fails to resolve. Locally the two
+forms are indistinguishable, so this would only ever have shown up in
+production. Removing the `options=` argument means switching to a direct,
+non-pooled host.

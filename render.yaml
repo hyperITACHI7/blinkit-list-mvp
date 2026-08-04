@@ -6,18 +6,19 @@
 #
 # NO `databases:` BLOCK, deliberately. Render allows one free Postgres per
 # account; declaring another fails the whole blueprint with "cannot have more
-# than one active free tier database" and cancels the web service with it.
+# than one active free tier database" and cancels the web service with it —
+# and Render's free Postgres is deleted after 90 days regardless.
 #
-# It does not need its own database anyway. Everything this app owns lives in
-# a schema called `mvp` (build/config.py:SCHEMA, and get_conn() pins
-# search_path to `mvp, public`), so it coexists with whatever else is in the
-# database rather than competing for it. That is the same arrangement it uses
-# locally, where it shares the parent project's container and adds no
-# infrastructure of its own — see vault/01-runbook.md.
+# The database lives on Neon instead (free, pgvector, no expiry) and this
+# service is web-only. Nothing in the app cares: everything it owns lives in
+# a schema called `mvp` (build/config.py:SCHEMA), so any Postgres with the
+# `vector` and `pg_trgm` extensions available will do. That is the same
+# arrangement it uses locally, sharing the parent project's container and
+# standing up no infrastructure of its own — see vault/01-runbook.md.
 #
-# So: point DATABASE_URL at ANY Postgres you already have, existing tables
-# untouched. Use the INTERNAL connection string if the database is on Render
-# (faster, no egress); the external one otherwise.
+# DATABASE_URL takes the Neon connection string. Prefer its `-pooler` host:
+# db.get_conn() sends search_path in the startup packet precisely so that
+# transaction-mode pooling is safe. See deploy/README.md.
 services:
   - type: web
     name: blinkit-list-mvp

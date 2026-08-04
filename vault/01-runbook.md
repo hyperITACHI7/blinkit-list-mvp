@@ -80,6 +80,15 @@ with get_conn() as conn:
 
 `get_conn()` sets `search_path` to `mvp, public` and autocommits.
 
+⚠️ It sends `search_path` in the connection **startup packet**
+(`options=-c search_path=…`), not only as a `SET`. That is what makes the
+deployed app safe behind a transaction-mode pooler — see
+[[05-decisions#D19]]. Locally the two are indistinguishable, so do not
+"simplify" it away.
+
+**Deployed**, `DATABASE_URL` comes from the environment (Neon), not from the
+parent project's `.env`. See `deploy/README.md`.
+
 ## Groq
 
 Key lives in the parent `.env` as `GROQ_API_KEY`, resolved by
