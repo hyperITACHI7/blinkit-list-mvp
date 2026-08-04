@@ -68,6 +68,11 @@ survives. It never answers an unrecognised request with a product pitch.
 | 10 | `phase10/` | Category browsing, reachable RAG, honest refusal | 11/11 |
 | 11 | `phase11/` | Generated items are proposed as a tick list, never auto-added | 10/10 |
 
+**Deployed**: `render.yaml` + `deploy/README.md`. Four things had to change
+before it could run anywhere but this laptop — env-var config, a vendored
+Groq client, dropping the unused embedder, and a `wsgi.py` that actually
+runs `preflight()`. See [[05-decisions#D19]].
+
 Run every suite: see [[01-runbook#Verify everything]].
 
 ---

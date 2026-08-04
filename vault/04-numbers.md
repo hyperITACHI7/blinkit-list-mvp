@@ -156,6 +156,8 @@ This killed the embedding-first design and produced the synonym-first cascade
 | `phase11/verify_phase11.py` | 10 |
 | **Total** | **196** |
 
+`vault_check.py` asserts a further **32** claims against the live system.
+
 (`build/verify_phase0.py` adds 8 more and is run in the sweep, but sits
 outside this table because it measures the Hinglish probe rather than
 asserting build state.)

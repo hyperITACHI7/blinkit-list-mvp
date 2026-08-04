@@ -18,6 +18,42 @@ to refresh.
 
 ---
 
+## ✅ Shipped 2026-08-04 — Phase 12 (whole-hour delivery + deployable)
+
+**Delivery picker finished.** Slots are whole hours (`2 PM`, not `6:15 PM`)
+across **7 dated days** in a dropdown, with today's passed hours omitted.
+The word *"guaranteed"* is gone from every row — an hour appears only if it
+can be delivered, so the list is the promise, stated once under the picker.
+See **D15**.
+
+**Design-system pass.** The dropdown had shipped with `#ccc` / `#666` /
+`8px` / `15px` hardcoded inline and in CSS, and `.select-hide` was
+`display:none` — which cannot be transitioned, so the "Blinkit animation"
+that was asked for did not exist. Now tokenised, animated, with a chevron
+that rotates.
+
+**The chevron bug you kept seeing.** `openDock()` set it correctly but only
+ran on tap, so a freshly loaded collapsed dock showed the hard-coded `▾`
+from the HTML. The glyph is now drawn in CSS off `.is-open` alone — one
+source, cannot drift.
+
+**§8.2 narrowed (D18).** The home screen now carries a Blinkit icon. The
+rule was protecting against *other* companies' marks; the check was
+matching one hardcoded string and would have passed a page containing
+"Zepto". It now checks the rule.
+
+**Made deployable (D19).** Four things tied the app to this laptop:
+`config.py` exiting at import without the parent `.env`; the Groq client
+living in the parent tree; `embedder()` loading a 90 MB model that nothing
+reads; and `preflight()` only running under `__main__`, which gunicorn
+never executes. All four fixed — plus `requirements.txt`, `render.yaml`,
+`wsgi.py`, `.gitignore` and a `deploy/seed.sql` dump, because the build
+scripts need the parent's corpus and cannot run on a host.
+
+12 suites, 196 checks, `vault_check` 32/32.
+
+---
+
 ## ✅ Shipped 2026-07-31 — Phase 11 (propose, don't auto-add)
 
 Live feedback: *"it generates a huge list within a paragraph which is hard
