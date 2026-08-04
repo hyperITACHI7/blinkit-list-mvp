@@ -31,10 +31,29 @@ def get_conn() -> psycopg.Connection:
     job, and it keeps working if a caller ever hands us a connection string
     that overrides `options` for its own reasons.
     """
+    import urllib.parse
+    parsed = urllib.parse.urlsplit(DATABASE_URL)
+    
+    query = urllib.parse.parse_qs(parsed.query)
+    existing_opts = query.get("options", [""])[0]
+    
+    opt = f"-c search_path={SCHEMA},public"
+    
+    # Neon's PgBouncer routes based on the endpoint ID. If the client passes
+    # the `options` startup parameter, Neon requires the endpoint ID to be
+    # explicitly included in it, otherwise it drops the connection.
+    host = parsed.hostname or ""
+    if "neon.tech" in host and host.startswith("ep-") and "endpoint=" not in existing_opts:
+        endpoint = host.split(".")[0].replace("-pooler", "")
+        opt = f"endpoint={endpoint} {opt}"
+        
+    if existing_opts:
+        opt = f"{existing_opts} {opt}"
+        
     conn = psycopg.connect(
         DATABASE_URL,
         autocommit=True,
-        options=f"-c search_path={SCHEMA},public",
+        options=opt,
     )
     conn.execute(f"SET search_path TO {SCHEMA}, public")
     return conn
